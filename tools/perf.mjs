@@ -1,0 +1,7 @@
+// Frame-time sample at iPhone 16 Pro resolution, with the CPU slowed 4x to be closer to a phone.
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({ viewport: { width: 402, height: 874 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }); const c = await p.context().newCDPSession(p);
+await p.goto((process.env.URL || 'http://localhost:5199/the-crew-game/') + '?play=wex&demo=1&test'); await p.locator('.intro .btn:not(.ghost)').click(); const rate = +process.argv[2] || 1, act = +process.argv[3] || 0; await p.evaluate((a) => __g.engine.level.beginAct(a), act); await p.waitForTimeout(3000); await c.send('Emulation.setCPUThrottlingRate', { rate });
+const r = await p.evaluate(() => new Promise((res) => { const f = []; let l = performance.now(), s = l; const k = (n) => { f.push(n - l); l = n; n - s < 15000 ? requestAnimationFrame(k) : res(f.slice(1)); }; requestAnimationFrame(k); })); r.sort((a, z) => a - z); const q = await p.evaluate(() => ({ quality: __g.stats.q, calls: __g.renderer.info.render.calls, tris: __g.renderer.info.render.triangles }));
+console.log(`cpu/${rate} act${act}: avg ${(1000 / (r.reduce((a, x) => a + x, 0) / r.length)).toFixed(1)} fps, worst 1% ${(1000 / r[Math.floor(r.length * .99)]).toFixed(1)} fps`, JSON.stringify(q)); await b.close();

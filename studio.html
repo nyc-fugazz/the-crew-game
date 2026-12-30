@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf8"><style>body{margin:0;background:transparent}</style>
+<script type="module">
+import * as THREE from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; import { makeCharacter } from '/src/core/character.js'; import { ROSTER } from '/src/roster.js';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.setPixelRatio(1); r.shadowMap.enabled = true; document.body.append(r.domElement);
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; const cam = new THREE.PerspectiveCamera(26, 1, .1, 50);
+window.shoot = async (ids, w, h, pose, set, q = .85) => { const s = new THREE.Scene(); s.environment = env; s.environmentIntensity = .5; r.setSize(w, h, false); r.domElement.width = w; r.domElement.height = h; cam.aspect = w / h; const L = (c, i, p) => { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); s.add(l); return l; }; const k = L('#fff0dc', 3.2, [-2, 3.5, 4]); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.normalBias = .02; Object.assign(k.shadow.camera, { left: -4, right: 4, top: 3, bottom: -1 }); L(ids.length > 1 ? '#ff4fa8' : ROSTER[ids[0]].color, 5, [3, 2, -3]); L(ids.length > 1 ? '#4fb0ff' : '#ffffff', 4, [-3, 2.5, -3]);
+  for (let i = 0; i < ids.length; i++) { const c = await makeCharacter(ids[i]); const p = pose[i % pose.length]; c.beat = p[1] || 0; c.snap(p[0]); if (p[2]) { c.t = p[2]; c.update(0); } c.root.rotation.y = p[3] || 0; const e = i - (ids.length - 1) / 2; if (set.at) c.root.position.set(...set.at[i]); else c.root.position.set(e * .74, 0, -Math.abs(e) * .34); s.add(c.root); }
+  cam.fov = set.f; cam.position.set(...set.p); cam.lookAt(...set.l); cam.updateProjectionMatrix(); r.render(s, cam); return r.domElement.toDataURL('image/webp', q); };
+document.title = 'ready';
+</script>

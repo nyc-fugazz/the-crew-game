@@ -1,0 +1,55 @@
+# FugazzFuckFaces: The Game - Design
+
+A 3D browser action-comedy starring James and six friends. Phone first.
+Live: https://nyc-fugazz.github.io/the-crew-game/
+
+## Pillars
+1. Funny first. Every mechanic is the delivery system for a joke.
+2. One thumb can start it, two thumbs can master it.
+3. Instant retry. No joke survives a loading screen.
+4. Stylized realism: physically based materials, real shadows, weighty motion.
+
+## Tech
+- Three.js + Vite, deployed by GitHub Actions to GitHub Pages.
+- 60fps target on a recent iPhone, 30fps floor. Resolution, shadows and crowd size scale down automatically.
+- Portrait and landscape both supported. Touch, keyboard and mouse.
+- Synthesized music and effects, so music intensity can follow the combo. Sound starts on first tap.
+- `src/roster.js` drives characters: name, color, portrait, model, voice lines, approval flag.
+  With no approved model, a tinted stand-in with a name tag is used.
+
+## Shared core
+Third-person character, health, checkpoints, timing ring, pickups, pause, easy/normal,
+intro card, debrief, scoring, unlocks, outfits, saves (localStorage).
+
+## Scoring
+Completion + speed + combos/perfects + collectibles + no-damage bonus, giving 1-3 stars.
+Easy mode multiplies points by 0.6. Finishing a level on either mode unlocks the next.
+
+## The running gag
+A suspicious cheese hides in every level, watching. Each one found weakens the final boss.
+
+## Levels
+| # | Star | Title | Core verb | Length |
+|---|---|---|---|---|
+| 1 | Wex | Get Der | Tap on the ring | ~3 min |
+| 2 | Fratt | The Mailman | Deliver, dodge, shove | 3-5 min |
+| 3 | Ian | Order in the Court | Dodge, swat, forward swim | 3-5 min |
+| 4 | Marco | Ghost Kitchen | Chop, block, use hazards | 3-5 min |
+| 5 | Minoli | Red Scare | Lane-based car chase | 3-4 min |
+| 6 | Romo | The Tab | Forgiving stealth | 3-5 min |
+| 7 | James | Hold the Cheese | Arena waves, crew assists | 5 min |
+
+### 1. Get Der
+Packed night at a made-up Barcelona beach club. Objects race at Wex; tap when the ring meets the target.
+Acts: warm-up, fake-outs, rush, boss. Perfect hits freeze the frame: "GET DER!"
+
+### 6. The Tab
+Getting caught adds an absurd line item instead of ending the run; the timer is the bill reaching $50K.
+The dancers are adult showgirls in sequins, feathers and capes, and the smartest people in the building,
+secretly running the escape. Distractions are a bachelorette party and a man pitching his podcast.
+Adult language and innuendo; no sexualized character design.
+
+## Privacy
+Public repo. No original photos, metadata, real addresses or private details.
+Every friend stays a stand-in until James says they approved their character.
+The page asks search engines not to index it.

@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf8"><style>body{margin:0;background:#334}canvas{display:block}</style>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), names = (q.get('n') || 'wex').split(',');
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+const s = new THREE.Scene(); s.background = new THREE.Color(0x3a4050);
+s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; s.environmentIntensity = .55;
+const l = new THREE.DirectionalLight(0xfff0dd, 3); l.position.set(-2, 4, 4); s.add(l);
+const b = new THREE.DirectionalLight(0x66aaff, 3); b.position.set(3, 3, -4); s.add(b);
+const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 30), innerWidth / innerHeight, .05, 50);
+const y = +(q.get('y') || .95), d = +(q.get('d') || 4.2), a = +(q.get('a') || 0) * Math.PI / 180;
+cam.position.set(Math.sin(a) * d, y, Math.cos(a) * d); cam.lookAt(0, y, 0);
+let i = 0; for (const n of names) { const g = (await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}models/${n}.glb`)).scene; g.position.x = (i++ - (names.length - 1) / 2) * 1.05;
+  const bone = (k) => g.getObjectByName(k);
+  if (!q.has('rest')) { bone('LeftArm').rotation.z = -.62; bone('RightArm').rotation.z = .62; bone('Jaw').rotation.x = q.has('jaw') ? +q.get('jaw') : -.2; bone('LeftForeArm').rotation.x=-.3; bone('RightForeArm').rotation.x=-.3; for (const S of ['Left','Right']) for (const f of ['Fingers1','Fingers2','Index1','Index2']) bone(S+f).rotation.z = (S==='Left'?-1:1)*.4; }
+  s.add(g); }
+r.render(s, cam); document.title = 'ready';
+</script>
