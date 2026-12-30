@@ -7,6 +7,7 @@ import { Ring } from '../core/ring.js';
 import { buildClub } from './wex-club.js';
 import { prop, KIND, Flamingo, cheese } from './wex-props.js';
 import { wear } from '../outfits.js';
+import { Replay } from '../core/replay.js';
 
 const lerp = (a, b, t) => a + (b - a) * t, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out3 = (t) => 1 - (1 - t) ** 3;
 const LIME = '#7dff2a';
@@ -29,10 +30,11 @@ export class WexLevel {
     this.bits = new Bits(this.scene); this.rings = [new Ring(this.scene), new Ring(this.scene), new Ring(this.scene)]; this.fly = []; this.notes = [];
     this.burst = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.ShaderMaterial({ toneMapped: false, uniforms: { t: { value: 0 }, c1: { value: new THREE.Color(LIME) }, c2: { value: new THREE.Color('#0d2a08') } }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float t;uniform vec3 c1,c2;void main(){float r=length(u);float a=atan(u.y,u.x);float k=smoothstep(.48,.52,abs(fract(a*2.8648+t*.25)-.5)*2.);vec2 g=fract(u*22.)-.5;float dots=smoothstep(r*.5,r*.5-.06,length(g));vec3 c=mix(c2,c1,k*.75+.1);c=mix(c,c1*1.1,exp(-r*3.));c=mix(c,vec3(0.),dots*.35*smoothstep(.25,.9,r));gl_FragColor=vec4(pow(c,vec3(.8)),1.);}' })); this.burst.visible = false; this.scene.add(this.burst);
     this.shadow = null; this.cheese = cheese(); this.cheese.visible = false; this.cheese.scale.setScalar(1.5); this.scene.add(this.cheese); this.boss = new Flamingo(); this.boss.root.visible = false; this.scene.add(this.boss.root); for (const k in KIND) { const p = prop(k); p.position.set(0, -50, 0); this.scene.add(p); this.warm = (this.warm || []).concat(p); }
-    this.music = new Music('sardina'); this.reset(); return this;
+    this.replay = new Replay(this.ui, 3.4); this.replay.track(this.boss.root, this.wex.root); this.keyAt = this.club.key.position.clone(); this.music = new Music('sardina'); this.reset(); return this;
   }
-  reset() { this.act = 0; this.st = { score: 0, perfect: 0, good: 0, miss: 0, streak: 0, best: 0, hurt: 0, retries: 0, cheese: false, free: 0 }; this.cp = { ...this.st }; this.hp = this.maxHp = this.easy ? 8 : 5; this.mode = 'intro'; this.introT = 0; this.cam = { p: new THREE.Vector3(-3.6, 1.2, -3.4), l: new THREE.Vector3(0, 1.3, 0), f: 45 }; this.hero = 0; this.win = this.easy ? { p: .115, g: .24 } : { p: .078, g: .165 }; this.side = 1; this.lockT = 0; }
-  start() { this.mode = 'play'; this.wex.play('ready', { fade: .4 }); this.beginAct(0); }
+  goEasy() { this.easy = true; this.maxHp = 8; this.win = { p: .115, g: .24 }; }
+  reset() { this.act = 0; this.st = { score: 0, perfect: 0, good: 0, miss: 0, streak: 0, best: 0, hurt: 0, retries: 0, cheese: false, free: 0 }; this.cp = { ...this.st }; this.hp = this.maxHp = this.easy ? 8 : 5; this.mode = 'intro'; this.introT = 0; this.replayed = false; this.club.key.position.set(-2.6, 4, -6); this.cam = { p: new THREE.Vector3(-3.6, 1.2, -3.4), l: new THREE.Vector3(0, 1.3, 0), f: 45 }; this.hero = 0; this.win = this.easy ? { p: .115, g: .24 } : { p: .078, g: .165 }; this.side = 1; this.lockT = 0; }
+  start() { this.mode = 'play'; this.club.key.position.copy(this.keyAt); this.wex.play('ready', { fade: .4 }); this.beginAct(0); }
   beginAct(i) {
     const A = ACTS[i]; this.act = i; this.clear(); this.cp = { ...this.st }; this.phase = 0; this.actT0 = Math.ceil(this.music.beat / 4) * 4 + (i ? 10 : 9); this.loadNotes(A.boss ? VOLLEY[0] : A.notes, A.travel); this.cheeseAt = A.cheese && !this.st.cheese ? this.actT0 + A.cheese : 0;
     if (A.boss) { this.bossIn = 0; this.bossHits = 0; this.boss.root.visible = true; this.boss.root.position.set(0, -7, -19); this.boss.root.rotation.set(0, 0, 0); this.boss.dead = 0; fx.riser(2.4); fx.horn(); say('wex', 'Oh. That is a big bird.'); } else if (i) fx.riser(1.6);
@@ -58,7 +60,7 @@ export class WexLevel {
     n.m.rotation.x += this.dt * n.kind.spin * (n.stare ? .15 : 1); if (n.k === 'scooter') { n.m.rotation.set(-.35 * cl(p * 3 - 1.8), 0, Math.sin(beat * 3) * .1); } else if (n.k === 'gull') { n.m.rotation.set(-.1, Math.sin(beat) * .1, 0); const w = Math.sin(beat * (n.stare ? 9 : 14)) * .6; n.m.traverse((q) => { if (q.name === 'wl') q.rotation.z = w; if (q.name === 'wr') q.rotation.z = -w; }); } else if (n.k === 'octo') n.m.rotation.set(0, Math.sin(beat * 2) * .4, Math.sin(beat * 3) * .2); else if (n.kind.free) n.m.rotation.set(0, beat * .6, 0); else n.m.rotation.y += this.dt * n.kind.spin * .4;
   }
   tap(x, y) {
-    if (this.mode === 'intro') return; if (this.mode !== 'play' || engine.freeze > 0) return;
+    if (this.replay.active) return this.replay.stop(); if (this.mode === 'intro') return; if (this.mode !== 'play' || engine.freeze > 0) return;
     if (this.cheese.visible && x != null) { const v = this.cheese.getWorldPosition(new THREE.Vector3()).project(camera), dx = (v.x * .5 + .5) * innerWidth - x, dy = (-v.y * .5 + .5) * innerHeight - y; if (Math.hypot(dx, dy) < Math.max(46, innerWidth * .06)) return this.gotCheese(); }
     if (this.lockT > 0) return; const spb = this.music.spb, b = this.music.beat; let n = null; for (const q of this.notes) if (!q.done && (!n || q.beat < n.beat)) n = q; const d = n ? (b - n.beat) * spb : -9, ad = Math.abs(d);
     if (ad <= this.win.g) return this.hit(n, ad <= this.win.p, d);
@@ -104,6 +106,7 @@ export class WexLevel {
   }
   update(dt, real) {
     this.dt = dt; const mu = this.music; if (this.warm && engine.time > .6) { this.warm.forEach((p) => this.scene.remove(p)); this.warm = null; }
+    if (this.replay.active) { this.replay.update(real); this.club.update(real * .4, mu.beat, .9); this.bits.update(real * .3); return; }
     if (this.hero > 0) { this.hero -= real; this.heroCam(1 - Math.max(0, this.hero) / .5); this.bits.update(real * .12); if (this.boss.root.visible) this.boss.root.visible = false; if (this.hero <= 0) { if (this.trophy) { this.trophy.m.position.copy(this.trophy.p); this.trophy.m.scale.copy(this.trophy.s); this.trophy = null; } for (const n of this.notes) n.m.visible = true; this.burst.visible = false; this.club.hero(false); audio.muffle(false); this.wex.play('ready', { fade: .22 }); if (this.bossHid) { this.boss.root.visible = true; this.bossHid = false; } camera.up.set(0, 1, 0); this.punch = 1; this.ui.shoutOff(); } return; }
     const base = this.mode === 'play' ? ACTS[this.act].lvl : this.mode === 'over' ? .9 : .2; mu.level = this.mode === 'fail' ? .1 : cl(base + this.tier * .06 - .06, .15, 1); mu.update(dt); const beat = mu.beat; this.wex.beat = beat; this.wex.update(dt); this.lockT -= dt; this.club.update(dt, beat, cl(.15 + this.st.streak * .035 + this.act * .08)); this.bits.update(dt);
     if (this.mode === 'play') {
@@ -116,14 +119,16 @@ export class WexLevel {
         else if (this.boss.dead) { this.mode = 'over'; this.overT = 0; fx.horn(); fx.cheer(1); this.ui.shoutOff(); this.wex.play('yay', { fade: .3 }); }
         else { const nb = Math.ceil(beat / 4) * 4 + 4; if (this.bossHits >= 3) { if (!this.finalMsg) this.ui.banner('FINISH HIM', 'Politely', 'boss'); this.finalMsg = true; this.loadNotes(FINAL, 3, nb + 2); } else { this.finalMsg = false; this.loadNotes(VOLLEY[this.bossHits], this.bossHits > 1 ? 2.6 : 3, nb); } } }
     }
-    if (this.mode === 'over') { this.overT += dt; if (Math.random() < dt * 22) this.bits.burst(new THREE.Vector3((Math.random() - .5) * 7, 5, -4 + Math.random() * 3), 6, [LIME, '#ff5fa2', '#ffe14d', '#35c8ff', '#fff'], { sp: 1.5, up: 0, g: 1.6, life: 2.6, size: .1 }); if (this.overT > 1.2 && !this.saidWin) { this.saidWin = true; const l = pick('wex', 'win'); this.ui.shout(l, 2, true); say('wex', l); } if (this.overT > 5) this.finish(); }
+    if (this.act === 3 && this.boss.root.visible) this.replay.record(dt);
+    if (this.mode === 'over' && !this.replayed && this.boss.dead > 1.35) { this.replayed = true; this.replay.play((u) => { const P = isPortrait(), a = lerp(.3, 1, u); camera.position.set(lerp(-.85, -1.25, u), lerp(.5, .35, u), P ? 2.9 : 2.3); camera.fov = P ? 66 : 52; camera.lookAt(P ? -.1 : -.5, lerp(1.5, 4.6, u * a), -6); }, { seconds: 2.1, rate: .42 }).then(() => fx.cheer(1)); return; }
+    if (this.mode === 'over') { this.club.key.position.set(-2.6, 4, -6); this.overT += dt; if (Math.random() < dt * 22) this.bits.burst(new THREE.Vector3((Math.random() - .5) * 7, 5, -4 + Math.random() * 3), 6, [LIME, '#ff5fa2', '#ffe14d', '#35c8ff', '#fff'], { sp: 1.5, up: 0, g: 1.6, life: 2.6, size: .1 }); if (this.overT > 1.2 && !this.saidWin) { this.saidWin = true; const l = pick('wex', 'win'); this.ui.shout(l, 2, true); say('wex', l); } if (this.overT > 5) this.finish(); }
     if (this.boss.root.visible) { const B = this.boss, r = B.root; if (!B.dead) { this.bossIn = Math.min(1, (this.bossIn || 0) + dt / 2.6); r.position.y = lerp(-7, .05, out3(this.bossIn)); r.rotation.y = Math.sin(beat * .4) * .12; } else { B.dead += dt; B.v.y -= 2 * dt; r.position.addScaledVector(B.v, dt); r.rotation.x -= dt * 5; r.rotation.z += dt * 3; r.scale.setScalar(Math.max(.02, 1 - B.dead * .22)); if (B.dead > 3.6) { r.visible = false; r.scale.setScalar(1); fx.star(2); } } B.update(dt, beat); }
     for (const f of this.fly) { f.t += dt; f.v.y -= 12 * dt; f.m.position.addScaledVector(f.v, dt); f.m.rotation.x += f.w.x * dt; f.m.rotation.y += f.w.y * dt; f.m.rotation.z += f.w.z * dt; if (f.trail && f.t < .5) this.bits.burst(f.m.position, 1, [LIME, '#fff'], { sp: .4, up: 0, g: 0, life: .35, size: .13 }); if (f.t > 2) this.scene.remove(f.m); } this.fly = this.fly.filter((f) => f.t <= 2);
     this.camUpdate(real, beat);
   }
   camUpdate(dt, beat) {
     const P = isPortrait(), c = this.cam, T = this.t1 ??= { p: new THREE.Vector3(), l: new THREE.Vector3() }; let f = P ? 64 : 48, k = 5;
-    if (this.mode === 'intro') { this.introT += dt; const a = -2.5 + this.introT * .16; T.p.set(Math.sin(a) * 3.1, 1.25, Math.cos(a) * 3.1); T.l.set(0, 1.25, 0); f = P ? 60 : 42; k = 3; }
+    if (this.mode === 'intro') { this.introT += dt; const a = Math.PI + .42 - Math.sin(this.introT * .25) * .45, d = P ? 2.5 : 2.0; T.p.set(Math.sin(a) * d, P ? 1.45 : 1.62, Math.cos(a) * d); T.l.set(P ? 0 : -.44 * Math.cos(a), P ? .98 : 1.3, P ? 0 : .44 * Math.sin(a)); f = P ? 52 : 42; k = 3; }
     else if (this.mode === 'over' || this.mode === 'won') { const a = Math.PI + Math.sin(engine.time * .3) * .5; T.p.set(Math.sin(a) * 3.3, 1.1, Math.cos(a) * 3.3); T.l.set(0, 1.35, 0); f = P ? 58 : 42; k = 2; }
     else if (this.mode === 'fail') { T.p.set(1.6, 2.6, -1.4); T.l.set(0, .3, 0); k = 2; }
     else { const big = ACTS[this.act].boss; T.p.set(P ? .62 : 1.05, P ? 2.25 : 2.05, (P ? 3.5 : 3.3) + (big ? .7 : 0)); T.l.set(P ? .22 : .5, big ? 2.15 : 1.62, -5); T.p.y += Math.sin(beat * 1.57) * .012; }

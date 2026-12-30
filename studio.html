@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf8"><style>body{margin:0;background:transparent}</style>
+<!doctype html><meta charset="utf8"><canvas id="c" hidden></canvas><div id="ui" hidden></div><style>body{margin:0;background:transparent}</style>
 <script type="module">
 import * as THREE from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; import { makeCharacter } from '/src/core/character.js'; import { ROSTER } from '/src/roster.js';
 const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.setPixelRatio(1); r.shadowMap.enabled = true; document.body.append(r.domElement);

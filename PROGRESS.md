@@ -1,24 +1,25 @@
 # Progress
 
-| Level | Status |
-|---|---|
-| 1. Wex, Get Der | Playable start to finish |
-| 2. Fratt, The Mailman | Not started |
-| 3. Ian, Order in the Court | Not started |
-| 4. Marco, Ghost Kitchen | Next |
-| 5. Minoli, Red Scare | Not started |
-| 6. Romo, The Tab | Not started |
-| 7. James, Hold the Cheese | Not started |
+| Plays | Level | Status |
+|---|---|---|
+| 1 | Wex, Get Der | Playable start to finish |
+| 2 | Fratt, Neither Snow Nor Rain | Next |
+| 3 | Ian, Order in the Court | Not started |
+| 4 | Mick, Sink or Swim | Playable start to finish |
+| 5 | Marco, Ghost Kitchen | Not started |
+| 6 | Minoli, Red Scare | Not started |
+| 7 | Romo, The Tab | Not started |
+| 8 | James, Hold the Cheese (everyone plays) | Not started |
 
 ## Working now
-Title, map, credits, intro cards, results, scoring, stars, unlock rules, saves, easy mode, pause,
-settings, outfits, hidden cheese, shareable score card, music that follows the combo, automatic quality scaling.
+Password screen (remembered on each device), title, map with all eight faces, credits, intro cards, results, scoring,
+stars, unlock rules, saves, easy mode, pause, settings, outfits, hidden cheese, shareable score card, music that follows
+the action, slow-motion replays, thumbstick and two buttons, automatic quality scaling.
+All eight approved characters are in the game as 3D people sharing one set of animations, 1.1 to 1.6 MB each.
 
 ## Not built yet
-- Thumbstick movement and combat (arrive with Marco's level)
-- Importing real `.glb` models and retargeting animations to other skeletons
 - Recorded voice lines (the device's robot voice stands in)
 
 ## Tested
-Automated full runs on normal and easy, plus fail, retry, pause and the hidden cheese, in Chrome at iPhone sizes.
-60 fps on a Windows laptop at iPhone resolution, also with the CPU slowed 4x. Not yet measured on a real iPhone.
+Automated full runs of both levels, plus fail, retry, pause, keyboard, replay skip and outfits, in Chrome at iPhone sizes.
+57 to 60 fps on average at full quality on a Windows laptop at iPhone resolution with the CPU slowed 4x; brief dips to about 30. Not yet measured on a real iPhone.

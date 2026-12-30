@@ -1,13 +1,14 @@
 // The cast. Everything about a person lives here so real models drop in without touching level code.
-// approved: false = stand-in only. Flip to true once James says that friend signed off on their character.
+// approved: true = that friend signed off on their character (James confirmed all 8 on 2026-12-30).
 export const ROSTER = {
-  wex: { name: 'Wex', color: '#7dff2a', dark: '#17380a', model: 'wex', approved: false, tagline: 'Gets der.', bio: 'Reflexes of a cat. Punctuality of a different cat.', voice: { pitch: .8, rate: 1.05 } },
-  fratt: { name: 'Fratt', color: '#ff7a1a', dark: '#3d1a02', model: 'fratt', approved: false, tagline: 'Neither snow, nor rain, nor lawsuits.', bio: 'Has never once closed a gate behind him.', voice: { pitch: .7, rate: .95 } },
-  ian: { name: 'Ian', color: '#17c3b2', dark: '#04332f', model: 'ian', approved: false, tagline: 'Objection. To everything.', bio: 'Technically your lawyer. Emotionally your problem.', voice: { pitch: 1, rate: 1.05 } },
-  marco: { name: 'Marco', color: '#ff3b30', dark: '#3f0906', model: 'marco', approved: false, tagline: 'Yes, chef. No, zombie.', bio: 'Four stars. The fifth was eaten.', voice: { pitch: .85, rate: 1 } },
-  minoli: { name: 'Minoli', color: '#2f7bff', dark: '#06193f', model: 'minoli', approved: false, tagline: 'Long on freedom.', bio: 'Reads the prospectus at the beach.', voice: { pitch: .95, rate: 1.1 } },
-  romo: { name: 'Romo', color: '#a44bff', dark: '#22073d', model: 'romo', approved: false, tagline: 'He is good for it.', bio: 'He is not good for it.', voice: { pitch: .75, rate: .95 } },
-  james: { name: 'James', color: '#ffc53d', dark: '#0b1a40', model: 'james', approved: false, tagline: 'Hold. The. Cheese.', bio: 'One man. One boundary.', voice: { pitch: .9, rate: 1 } },
+  wex: { name: 'Wex', color: '#7dff2a', dark: '#17380a', model: 'wex', approved: true, tagline: 'Gets der.', bio: 'Reflexes of a cat. Punctuality of a different cat.', voice: { pitch: .8, rate: 1.05 } },
+  fratt: { name: 'Fratt', color: '#ff7a1a', dark: '#3d1a02', model: 'fratt', approved: true, tagline: 'Neither snow, nor rain, nor lawsuits.', bio: 'Has never once closed a gate behind him.', voice: { pitch: .7, rate: .95 } },
+  ian: { name: 'Ian', color: '#17c3b2', dark: '#04332f', model: 'ian', approved: true, tagline: 'Objection. To everything.', bio: 'Technically your lawyer. Emotionally your problem.', voice: { pitch: 1, rate: 1.05 } },
+  mick: { name: 'Mick', color: '#ffe31a', dark: '#4a3d00', model: 'mick', approved: true, tagline: 'It is technically a boat.', bio: 'Has a hammer. Has a plank. Has no plan.', voice: { pitch: .82, rate: 1 } },
+  marco: { name: 'Marco', color: '#ff3b30', dark: '#3f0906', model: 'marco', approved: true, tagline: 'Yes, chef. No, zombie.', bio: 'Four stars. The fifth was eaten.', voice: { pitch: .85, rate: 1 } },
+  minoli: { name: 'Minoli', color: '#2f7bff', dark: '#06193f', model: 'minoli', approved: true, tagline: 'Long on freedom.', bio: 'Reads the prospectus at the beach.', voice: { pitch: .95, rate: 1.1 } },
+  romo: { name: 'Romo', color: '#a44bff', dark: '#22073d', model: 'romo', approved: true, tagline: 'He is good for it.', bio: 'He is not good for it.', voice: { pitch: .75, rate: .95 } },
+  james: { name: 'James', color: '#ffc53d', dark: '#0b1a40', model: 'james', approved: true, tagline: 'Hold. The. Cheese.', bio: 'One man. One boundary.', voice: { pitch: .9, rate: 1 } },
 };
 
 // Placeholder lines. When voice memos arrive, add files as public/voice/<who>/<key>-1.mp3 and list the count in `clips`.
@@ -24,10 +25,41 @@ export const LINES = {
   },
 };
 
+Object.assign(LINES, {
+  mick: {
+    clips: {},
+    perfect: ['I AM a boat guy!', 'Structurally perfect!', 'Lloyd\'s of London, eat it!', 'That is LOAD BEARING now!', 'Engineering, baby!'],
+    fix: ['That\'ll hold. Probably.', 'Good enough for the river.', 'Do not look at that one.', 'Righty tighty.'],
+    drum: ['That was my favorite drum!', 'We did not need that one.', 'He is free now.', 'Come back, Pickles!'],
+    plank: ['The plank! There is only ONE!', 'That was the whole boat!', 'I can see fish.'],
+    log: ['WHO PUT A TREE HERE?', 'Log. Log! LOG!', 'Nature is attacking me.'],
+    lemon: ['MY EYES!!!', 'WHY IS IT ALWAYS THE EYES!', 'IT BURNS SO FAST!', 'I CAN SEE TIME!'],
+    fall: ['Is that... a waterfall?', 'Nobody told me it had a down.'],
+    plunge: ['NOT A BOOOAT!', 'I REGRET EVERYTHING!', 'TELL THE DEAN I\'M SORRY!'],
+    win: ['Nailed it.', 'And THAT is a boat.', 'Same time tomorrow?'],
+    lose: ['I think... we are mostly river now.', 'She was a good plank.'],
+  },
+  cox: {
+    clips: {},
+    hello: ['Gentlemen! Look! A poor person\'s yacht!'],
+    taunt: ['Is that a pickle barrel?', 'My father owns this river!', 'Do you have a permit, or parents?', 'We row for fun AND for college credit!', 'Stroke! Stroke! Mock him! Stroke!', 'I shall be telling the regatta about this!'],
+    ow: ['Not the blazers!', 'My father will hear about this!', 'Thaddeus! We have lost Thaddeus!'],
+    win: ['Ha! Enjoy your puddle!', 'Another win for inherited wealth!'],
+    end: ['Father? Come get me.'],
+  },
+});
+
+/** Words each level uses on the pause, fail and results screens. */
+export const WORDS = {
+  wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
+  mick: { pause: 'The river has agreed to wait. The plank has not.', fail: 'Mostly<br>sank', win: 'Mostly<br>floated', missed: ' Something cheesy paddled past you.', loading: ['Emptying the pickle drums', 'Locating the plank', 'Asking the rowing team to leave', 'Squeezing a test lemon'] },
+};
+
 export const LEVELS = [
   { id: 'wex', title: 'Get Der', place: 'Club Sardina, Barcelona', blurb: 'Things are being thrown at Wex. Nobody will say why. Tap when the ring closes.', ready: true, par: [0, 35000, 65000] },
-  { id: 'fratt', title: 'The Mailman', place: 'New York, worst day of the year', blurb: 'Eight doorsteps. One blizzard. Several dogs with opinions.', ready: false },
+  { id: 'fratt', title: 'Neither Snow Nor Rain', place: 'New York, worst day of the year', blurb: 'Eight doorsteps. One blizzard. Several dogs with opinions.', ready: false },
   { id: 'ian', title: 'Order in the Court', place: 'Los Angeles, Dept. of Moisture', blurb: 'His own client opens with a pitcher of water. It escalates.', ready: false },
+  { id: 'mick', title: 'Sink or Swim', place: 'A river. Technically a class', blurb: 'Six pickle drums, one plank, one hammer. Keep it floating until it is a waterfall\'s problem.', ready: true, par: [0, 28000, 50000] },
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: false },
   { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: false },
   { id: 'romo', title: 'The Tab', place: 'A club that itemizes', blurb: 'The bill is $50,000. The back door is 200 feet away.', ready: false },

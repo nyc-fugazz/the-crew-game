@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { ROSTER } from '../roster.js';
-import { clothNormal, skinNormal, hairNormal, tropical } from './textures.js';
+import { clothNormal, skinNormal, hairNormal } from './textures.js';
+import { vault } from './vault.js';
 
 const loader = new GLTFLoader(), cache = {};
-export const loadModel = (n) => (cache[n] ??= loader.loadAsync(`${import.meta.env.BASE_URL}models/${n}.glb`));
+export const loadModel = (n) => (cache[n] ??= vault.has(`models/${n}.glb`) ? vault.open(`models/${n}.glb`).then((b) => loader.parseAsync(b, '')) : loader.loadAsync(`${import.meta.env.BASE_URL}${import.meta.env.DEV && ROSTER[n] ? 'private/' : ''}models/${n}.glb`));
 
 // Poses are written as if arms hang straight down: x = swing (negative is forward), z = out to the side.
 // Right-side values mirror automatically, so equal numbers mean a symmetric pose.
@@ -44,6 +45,17 @@ export const P = {
   sip: { ...loose, ...fist('R', .7), Rarm: [-1.1, .2, .25], Rfore: [-1.9, 0, -.5], head: [-.35, 0, 0], jaw: [-.05, 0, 0], Larm: [.1, 0, .5], Lfore: [-1.4, 0, -.9], Lleg: [0, 0, .1], Rleg: [0, .3, .1] },
   flat: { ...loose, pos: [0, -.78, 0], hips: [-1.52, 0, 0], head: [-.1, .5, 0], jaw: [.2, 0, 0], Larm: [-.2, 0, 1.4], Rarm: [-.1, 0, 1.5], Lfore: [-.3, 0, 0], Rfore: [-.2, 0, 0], Lleg: [-.05, 0, .35], Rleg: [-.05, 0, .35], Lknee: [.1, 0, 0], Rknee: [.1, 0, 0] },
 };
+Object.assign(P, {
+  hamW: { ...fist('L', .5), ...fist('R'), pos: [0, -.42, .02], hips: [.35, 0, 0], spine: [.3, 0, 0], chest: [.2, -.25, 0], head: [.1, .1, 0], jaw: SHUT, Rarm: [-2.5, 0, .35], Rfore: [-1.1, 0, 0], Larm: [-.9, 0, .3], Lfore: [-.5, 0, 0], Lleg: [-1.5, 0, .25], Rleg: [-.55, 0, .2], Lknee: [1.75, 0, 0], Rknee: [1.75, 0, 0], Lfoot: [-.35, 0, 0], Rfoot: [.5, 0, 0] },
+  hamH: { ...fist('L', .5), ...fist('R'), pos: [0, -.5, .04], hips: [.55, 0, 0], spine: [.42, 0, 0], chest: [.3, .15, 0], head: [-.05, 0, 0], jaw: [.05, 0, 0], Rarm: [-1.15, 0, .1], Rfore: [-.25, 0, 0], Larm: [-1, 0, .3], Lfore: [-.3, 0, 0], Lleg: [-1.65, 0, .25], Rleg: [-.5, 0, .2], Lknee: [1.9, 0, 0], Rknee: [1.85, 0, 0], Lfoot: [-.3, 0, 0], Rfoot: [.5, 0, 0] },
+  heaveA: { ...fist('L'), ...fist('R'), pos: [0, -.3, .06], hips: [.7, 0, 0], spine: [.35, 0, 0], chest: [.2, 0, 0], head: [-.5, 0, 0], jaw: SHUT, Larm: [-1.6, 0, .05], Rarm: [-1.6, 0, .05], Lfore: [-.1, 0, 0], Rfore: [-.1, 0, 0], Lleg: [-1.3, 0, .3], Rleg: [-1.05, 0, .3], Lknee: [1.2, 0, 0], Rknee: [1.0, 0, 0] },
+  heaveB: { ...fist('L'), ...fist('R'), pos: [0, -.2, -.22], hips: [-.25, 0, 0], spine: [-.15, 0, 0], chest: [-.15, 0, 0], head: [-.15, 0, 0], jaw: [.25, 0, 0], Larm: [-.75, 0, .2], Rarm: [-.75, 0, .2], Lfore: [-1.6, 0, 0], Rfore: [-1.6, 0, 0], Lleg: [-.75, 0, .25], Rleg: [-.5, 0, .25], Lknee: [.75, 0, 0], Rknee: [.6, 0, 0] },
+  swatW: { ...fist('L'), ...fist('R'), pos: [0, -.1, 0], hips: [.05, -.6, 0], chest: [0, -.45, 0], head: [0, .8, 0], jaw: SHUT, Rarm: [-.4, -.6, 1.5], Rfore: [-.7, 0, 0], Larm: [-.9, 0, .5], Lfore: [-1.1, 0, 0], Lleg: [-.45, 0, .2], Rleg: [.1, 0, .2], Lknee: [.5, 0, 0], Rknee: [.4, 0, 0] },
+  swatH: { ...fist('L'), ...fist('R'), pos: [0, -.13, .1], hips: [.2, .6, 0], chest: [.15, .5, 0], head: [0, -.8, 0], jaw: [.3, 0, 0], Rarm: [-1.5, .7, .1], Rfore: [-.2, 0, 0], Larm: [.5, 0, .7], Lfore: [-1, 0, 0], Lleg: [.1, 0, .2], Rleg: [-.6, 0, .15], Lknee: [.3, 0, 0], Rknee: [.7, 0, 0] },
+  lemonA: { ...fist('L', .4), ...fist('R', .75), head: [-.55, 0, 0], neck: [-.2, 0, 0], chest: [-.12, 0, 0], jaw: [-.12, 0, 0], Rarm: [-2.05, .35, .15], Rfore: [-1.35, 0, -.45], Larm: [.1, 0, .35], Lfore: [-.5, 0, 0], Lleg: [0, .1, .1], Rleg: [0, .1, .1] },
+  lemonB: { ...fist('L'), ...fist('R', 1), pos: [0, -.03, 0], head: [-.6, .05, 0], neck: [-.2, 0, 0], chest: [-.15, 0, 0], jaw: [.05, 0, 0], Rarm: [-2.1, .4, .12], Rfore: [-1.45, 0, -.5], Larm: [-.2, 0, .5], Lfore: [-1.3, 0, 0], Lleg: [-.1, .1, .12], Rleg: [-.1, .1, .12], Lknee: [.2, 0, 0], Rknee: [.2, 0, 0] },
+  scream: { ...fist('L', .2), ...fist('R', .2), pos: [0, -.06, 0], hips: [-.1, 0, 0], chest: [-.2, 0, 0], head: [-.12, 0, 0], jaw: [.55, 0, 0], Larm: [-.5, 0, 1.35], Rarm: [-.5, 0, 1.35], Lfore: [-1.5, 0, -.4], Rfore: [-1.5, 0, -.4], Lleg: [-.3, .2, .28], Rleg: [-.3, .2, .28], Lknee: [.5, 0, 0], Rknee: [.5, 0, 0] },
+});
 const mirror = (p) => { const o = {}; for (const k in p) { const v = p[k], L = /^[LR]/.test(k); const n = k[0] === 'L' ? 'R' + k.slice(1) : k[0] === 'R' ? 'L' + k.slice(1) : k; o[n] = L ? v : k === 'pos' ? [-v[0], v[1], v[2]] : [v[0], -v[1], -v[2]]; } return o; };
 P.windL = mirror(P.windR); P.hitL = mirror(P.hitR); P.kickWL = mirror(P.kickW); P.kickL = mirror(P.kick);
 
@@ -56,6 +68,13 @@ export const ANIMS = {
   run: [0, (t, c) => { const a = t * (c.stride || 10), s = S(a), k = Math.cos(a); return { ...fist('L', .7), ...fist('R', .7), pos: [0, -.03 + Math.abs(k) * .06, 0], hips: [.16, s * .14, 0], spine: [.08, 0, 0], chest: [.02, -s * .28, 0], head: [-.18, s * .1, 0], jaw: SHUT, Lleg: [-.25 - s * .85, 0, .02], Rleg: [-.25 + s * .85, 0, .02], Lknee: [.55 + k * .65 + .1, 0, 0], Rknee: [.55 - k * .65 + .1, 0, 0], Larm: [.1 + s * .8, 0, .12], Rarm: [.1 - s * .8, 0, .12], Lfore: [-1.45, 0, 0], Rfore: [-1.45, 0, 0] }; }],
   sip: [0, (t) => add(P.sip, { head: [S(t) * .03, 0, 0] })],
   yay: [0, (t, c) => { const d = Math.abs(S(c.beat * Math.PI)); return add(P.yay, { pos: [0, d * .16 - .04, 0], Lknee: [(1 - d) * .4, 0, 0], Rknee: [(1 - d) * .4, 0, 0], Lleg: [(d - 1) * .2, 0, 0], Rleg: [(d - 1) * .2, 0, 0], Larm: [S(c.beat * 6) * .1, 0, 0] }); }],
+  stand: [0, (t) => add(P.stand, { chest: [S(t * 2) * .02, 0, 0], head: [S(t * 1.1) * .04, S(t * .8) * .22, 0], pos: [0, -.03, 0], Lleg: [-.08, .1, .1], Rleg: [-.08, .1, .1], Lknee: [.16, 0, 0], Rknee: [.16, 0, 0] })],
+  wobble: [0, (t) => add(P.stand, { pos: [S(t * 2.6) * .04, -.1, 0], hips: [.12, 0, S(t * 2.6) * .1], chest: [0, 0, S(t * 2.6 + 1) * -.14], Larm: [-.1, 0, .95 + S(t * 5.1) * .3], Rarm: [-.1, 0, .95 - S(t * 5.1) * .3], Lleg: [-.4, .2, .22], Rleg: [-.4, .2, .22], Lknee: [.65, 0, 0], Rknee: [.65, 0, 0], jaw: [.18, 0, 0] })],
+  scream: [0, (t) => add(P.scream, { Larm: [S(t * 23) * .16, 0, S(t * 19) * .2], Rarm: [S(t * 21 + 1) * .16, 0, S(t * 24) * .2], head: [0, S(t * 27) * .1, 0], Lleg: [S(t * 9) * .25, 0, 0], Rleg: [-S(t * 9) * .25, 0, 0] })],
+  hammer: [.3, (u) => keys([[0, P.hamW], [.35, P.hamH], [.6, P.hamH], [1, P.hamW]], u)],
+  heave: [.34, (u) => keys([[0, P.heaveA], [.45, P.heaveB], [.7, P.heaveB], [1, P.heaveA]], u)],
+  swat: [.42, (u) => keys([[0, P.swatW], [.3, P.swatH], [.6, P.swatH], [1, P.stand]], u)],
+  lemon: [2.1, (u) => { const j = (a) => S(u * a) * .06; return u < .5 ? keys([[0, P.stand], [.2, P.lemonA], [.34, P.lemonA], [.4, P.lemonB], [.5, P.lemonB]], u) : add(keys([[.5, P.lemonB], [.56, P.scream], [.94, P.scream], [1, P.stand]], u), { head: [0, j(150), 0], Larm: [j(170), 0, j(140) * 2], Rarm: [j(190), 0, j(160) * 2] }); }],
   point: [0, () => P.point],
   flat: [0, () => P.flat],
   punchR: [.5, (u) => keys([[0, P.ready], [.12, P.windR], [.26, P.hitR], [.55, P.hitR], [1, P.ready]], u)],
@@ -71,6 +90,7 @@ export class Character {
   constructor(gltf, id) {
     this.id = id; this.root = new THREE.Group(); this.body = skClone(gltf.scene); this.root.add(this.body);
     this.bones = {}; for (const k of KEYS) this.bones[k] = this.body.getObjectByName(BONES[k]);
+    this.photo = false; this.body.traverse((o) => { if (o.material?.name === 'photo') this.photo = true; }); // real people are modelled with the mouth shut
     this.hipY = this.bones.hips.position.y; this.cur = {}; this.from = {}; for (const k of KEYS) { this.cur[k] = new THREE.Quaternion(); this.from[k] = new THREE.Quaternion(); }
     this.pos = new THREE.Vector3(); this.posFrom = new THREE.Vector3(); this.beat = 0; this.t = 0; this.fade = 0; this.fadeD = .0001; this.name = 'idle'; this.base = 'idle'; this.tq = new THREE.Quaternion();
     this.body.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; dress(o, id); });
@@ -85,21 +105,23 @@ export class Character {
     this.t += dt * (this.rate || 1); this.fade = Math.min(1, this.fade + dt / this.fadeD);
     let [d, fn] = ANIMS[this.name]; if (d && this.t >= d) { this.play(this.base, { fade: .15 }); [d, fn] = ANIMS[this.name]; }
     const pose = fn(d ? this.t / d : this.t, this), f = this.fade * this.fade * (3 - 2 * this.fade);
-    for (const k of KEYS) { toQuat(k, pose[k] || (k === 'jaw' ? SHUT : Z), this.tq); this.cur[k].copy(this.from[k]).slerp(this.tq, f); this.bones[k]?.quaternion.copy(this.cur[k]); }
+    for (const k of KEYS) { toQuat(k, k === 'jaw' ? (this.photo ? [Math.max(0, ((pose.jaw || SHUT)[0] - SHUT[0]) * .62), 0, 0] : pose.jaw || SHUT) : pose[k] || Z, this.tq); this.cur[k].copy(this.from[k]).slerp(this.tq, f); this.bones[k]?.quaternion.copy(this.cur[k]); }
     const p = pose.pos || Z; this.pos.set(this.posFrom.x + (p[0] - this.posFrom.x) * f, this.posFrom.y + (p[1] - this.posFrom.y) * f, this.posFrom.z + (p[2] - this.posFrom.z) * f);
     this.bones.hips.position.set(this.pos.x, this.hipY + this.pos.y, this.pos.z);
   }
 }
 function dress(o, id) {
   const m = o.material = o.material.clone(), n = m.name; m.envMapIntensity = 1;
+  if (n === 'photo') { m.side = THREE.DoubleSide; m.envMapIntensity = .5; m.color.setScalar(.92); m.roughness = .74; if (m.map) m.map.anisotropy = 4; }
+  if (n === 'mouth') { m.vertexColors = true; m.envMapIntensity = .15; }
+  if (n === 'specs') { m.vertexColors = true; m.envMapIntensity = .8; }
   if (n === 'skin') { m.normalMap = skinNormal(); m.normalScale.set(.25, .25); m.roughness = .5; }
   if (['top', 'bottom', 'lapel', 'inner'].includes(n)) { m.normalMap = clothNormal(); m.normalScale.set(.5, .5); }
   if (n === 'hair') { m.normalMap = hairNormal(); m.normalScale.set(.9, .9); m.roughness = .42; }
-  if (n === 'top' && id === 'wex') { m.map = tropical(); m.color.set('#ffffff'); }
   if (n === 'lens') { m.metalness = .9; m.roughness = .08; m.color.setRGB(.05, .06, .07); m.envMapIntensity = 2.2; }
   // rim light so heroes pop off the background
   const rim = new THREE.Color(ROSTER[id]?.color || '#ffffff').lerp(new THREE.Color('#ffffff'), .5);
-  if (ROSTER[id] && n !== 'lens') m.onBeforeCompile = (s) => { s.uniforms.uRim = { value: rim }; s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 uRim;\nvoid main() {').replace('#include <opaque_fragment>', 'float rimF = pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 3.2);\noutgoingLight += uRim * rimF * .34 * (.4 + .6 * clamp(normal.y + .4, 0., 1.));\n#include <opaque_fragment>'); };
+  if (ROSTER[id] && n !== 'lens' && n !== 'mouth') m.onBeforeCompile = (s) => { s.uniforms.uRim = { value: rim }; s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 uRim;\nvoid main() {').replace('#include <opaque_fragment>', 'float rimF = pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 3.2);\noutgoingLight += uRim * rimF * .34 * (.4 + .6 * clamp(normal.y + .4, 0., 1.));\n#include <opaque_fragment>'); };
 }
 export async function makeCharacter(id) { const model = ROSTER[id]?.model || id; return new Character(await loadModel(model), id); }
 

@@ -65,6 +65,7 @@ export const fx = new Proxy({
 
 // ---- music. Driven by game time so freeze-frames stop the band too.
 const SONGS = {
+  river: { bpm: 138, root: 43, pluck: true, prog: [[0, 4, 7, 12], [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19]], bass: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0], lead: [12, 16, 19, 16, 12, 14, 16, 19, 21, 19, 16, 14, 12, null, 7, 9] },
   sardina: { bpm: 124, root: 45, prog: [[0, 3, 7, 10], [-4, 0, 3, 7], [3, 7, 10, 14], [-2, 2, 5, 9]], bass: [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0], lead: [12, null, null, 15, null, null, 14, null, 10, null, null, 12, null, 7, null, null] },
   menu: { bpm: 96, root: 43, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [5, 9, 12, 16], [-5, -1, 2, 5]], bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], lead: [null, null, 16, null, null, null, null, 14, null, null, 12, null, null, null, null, null] },
 };
@@ -87,6 +88,7 @@ export class Music {
     if (i % 16 === 0 || (L > .3 && (i === 6 || i === 11))) ch.forEach((c, q) => osc('sawtooth', hz(s.root + 12 + c), t, i ? .13 : .3 + .25 * (1 - L), .045 + L * .02, o, { wet: .5, detune: q % 2 ? 7 : -7 }));
     if (L > .5) osc('square', hz(s.root + 24 + ch[(i * 3) % 4] + (i % 8 > 5 ? 12 : 0)), t, .07, .035 + L * .02, o, { wet: .6 });
     if (L > .68 || (s === SONGS.menu)) { const m = s.lead[i]; if (m != null) osc('sawtooth', hz(s.root + 24 + m + (bar % 2 ? ch[0] > 0 ? 0 : 0 : 0)), t, .24, .07, o, { wet: .9, a: .01 }); }
+    if (s.pluck) { const n = ch[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]], f = hz(s.root + 24 + n); if (L > .2 && (i % 2 === 0 || L > .5)) { osc('triangle', f, t, .16, .2, o, { a: .002, to: f * .996, wet: .15 }); osc('sawtooth', f * 2, t, .05, .05, o, { a: .001 }); } }
     if (fill && L > .4) noise(t, .1, .25 + (i - 12) * .08, o, { f: 1500 + i * 60, q: .7 });
   }
 }

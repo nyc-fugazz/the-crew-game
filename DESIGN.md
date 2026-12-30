@@ -1,6 +1,6 @@
 # FugazzFuckFaces: The Game - Design
 
-A 3D browser action-comedy starring James and six friends. Phone first.
+A 3D browser action-comedy starring James and seven friends. Phone first.
 Live: https://nyc-fugazz.github.io/the-crew-game/
 
 ## Pillars
@@ -15,7 +15,7 @@ Live: https://nyc-fugazz.github.io/the-crew-game/
 - Portrait and landscape both supported. Touch, keyboard and mouse.
 - Synthesized music and effects, so music intensity can follow the combo. Sound starts on first tap.
 - `src/roster.js` drives characters: name, color, portrait, model, voice lines, approval flag.
-  With no approved model, a tinted stand-in with a name tag is used.
+- Models and portraits are encrypted in `public/vault`; the password on the first screen unlocks them.
 
 ## Shared core
 Third-person character, health, checkpoints, timing ring, pickups, pause, easy/normal,
@@ -32,18 +32,24 @@ A suspicious cheese hides in every level, watching. Each one found weakens the f
 | # | Star | Title | Core verb | Length |
 |---|---|---|---|---|
 | 1 | Wex | Get Der | Tap on the ring | ~3 min |
-| 2 | Fratt | The Mailman | Deliver, dodge, shove | 3-5 min |
+| 2 | Fratt | Neither Snow Nor Rain | Deliver, dodge, shove | 3-5 min |
 | 3 | Ian | Order in the Court | Dodge, swat, forward swim | 3-5 min |
-| 4 | Marco | Ghost Kitchen | Chop, block, use hazards | 3-5 min |
-| 5 | Minoli | Red Scare | Lane-based car chase | 3-4 min |
-| 6 | Romo | The Tab | Forgiving stealth | 3-5 min |
-| 7 | James | Hold the Cheese | Arena waves, crew assists | 5 min |
+| 4 | Mick | Sink or Swim | Frantic raft repair | ~3 min |
+| 5 | Marco | Ghost Kitchen | Chop, block, use hazards | 3-5 min |
+| 6 | Minoli | Red Scare | Lane-based car chase | 3-4 min |
+| 7 | Romo | The Tab | Forgiving stealth | 3-5 min |
+| 8 | James and everyone | Hold the Cheese | Arena waves, switch between all eight | 5 min |
 
 ### 1. Get Der
 Packed night at a made-up Barcelona beach club. Objects race at Wex; tap when the ring meets the target.
 Acts: warm-up, fake-outs, rush, boss. Perfect hits freeze the frame: "GET DER!"
 
-### 6. The Tab
+### 4. Sink or Swim
+Six blue plastic drums, one plank, one river. Things break loose; run over and fix them before they float away.
+Rapids, logs and a smug rowing crew make it worse. Squeezing a lemon into his eyes makes Mick scream, and patch at double speed.
+Finale: keep it together to the waterfall and land in one piece.
+
+### 7. The Tab
 Getting caught adds an absurd line item instead of ending the run; the timer is the bill reaching $50K.
 The dancers are adult showgirls in sequins, feathers and capes, and the smartest people in the building,
 secretly running the escape. Distractions are a bachelorette party and a man pitching his podcast.
@@ -51,5 +57,5 @@ Adult language and innuendo; no sexualized character design.
 
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
-Every friend stays a stand-in until James says they approved their character.
+All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.
 The page asks search engines not to index it.
