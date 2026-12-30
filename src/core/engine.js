@@ -7,7 +7,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 export const camera = new THREE.PerspectiveCamera(50, 1, .08, 400);
 export const stats = { fps: 60, ms: 16, low: 60, q: 0, frames: 0, hist: [] };
 const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
-const STEPS = [1, .82, .68, .56]; let step = 0, cool = 3;
+const STEPS = [1, .82, .68, .56]; let step = 0, cool = 3, shrink = false;
 export const isPortrait = () => innerHeight > innerWidth;
 export function resize() {
   const d = Math.max(.75, maxDpr * STEPS[step]);
@@ -27,6 +27,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const raw = (now - last) / 1000; last = now; const real = Math.min(raw, .05) * speed;
   const L = engine.level; if (!L) return;
+  if (shrink) { shrink = false; resize(); } // resizing wipes the canvas, so do it before drawing, never after
   if (!engine.paused) {
     engine.time += real;
     let dt = real; if (engine.freeze > 0) { engine.freeze -= real; dt = 0; } else if (engine.slowT > 0) { engine.slowT -= real; dt *= engine.slow; }
@@ -40,7 +41,7 @@ function frame(now) {
   camera.position.x -= ox; camera.position.y -= oy; camera.rotation.z -= oz;
   // frame-rate bookkeeping and automatic quality
   if (raw < .25) { const h = stats.hist; h.push(raw * 1000); if (h.length > 90) h.shift(); stats.frames++;
-    cool -= raw; if (h.length === 90 && cool < 0) { const avg = h.reduce((a, b) => a + b) / 90; stats.ms = avg; stats.fps = 1000 / avg; if (avg > 19.5 && step < STEPS.length - 1) { step++; stats.q = step; cool = 2.5; h.length = 0; resize(); if (step === 2) L.lowPower?.(); } else cool = .5; } }
+    cool -= raw; if (h.length === 90 && cool < 0) { const avg = h.reduce((a, b) => a + b) / 90; stats.ms = avg; stats.fps = 1000 / avg; if (avg > 19.5 && step < STEPS.length - 1) { step++; stats.q = step; cool = 2.5; h.length = 0; shrink = true; if (step === 2) L.lowPower?.(); } else cool = .5; } }
 }
 addEventListener('resize', resize); screen.orientation?.addEventListener?.('change', () => setTimeout(resize, 120));
 resize(); requestAnimationFrame(frame);
