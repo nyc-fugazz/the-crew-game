@@ -6,8 +6,8 @@
 | 2 | Fratt, Neither Snow Nor Rain | Playable start to finish |
 | 3 | Ian, Order in the Court | Playable start to finish |
 | 4 | Mick, Sink or Swim | Playable start to finish |
-| 5 | Marco, Ghost Kitchen | Next |
-| 6 | Minoli, Red Scare | Not started |
+| 5 | Marco, Ghost Kitchen | Playable start to finish |
+| 6 | Minoli, Red Scare | Next |
 | 7 | Romo, The Tab | Not started |
 | 8 | James, Hold the Cheese (everyone plays) | Not started |
 

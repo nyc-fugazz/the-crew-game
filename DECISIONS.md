@@ -43,3 +43,8 @@ Changes to James's original plan, and why.
 | 37 | The fire hose always shows its lane before it fires | Getting soaked should feel deserved |
 | 38 | Opposing counsel is an inflatable shark in a tie | It was going to be a lawyer joke either way |
 | 39 | Wex is on a surfboard at the end | Friend cameo |
+| 40 | Zombies burst into vegetables, not blood | Funny, and fine to show anyone |
+| 41 | The second button is PAN, and turns into FRYER, FLAMBÉ or BELL when standing on a glowing spot | Two buttons cover everything |
+| 42 | Printed tickets change the rules of a wave: runners, a greasy floor, lights out | The cursed printer should matter |
+| 43 | The inspector always charges after a slam, and a charge aimed close to the fryer counts | Nobody should get cornered or miss by a hair |
+| 44 | The level ends with a run down the alley and Minoli's car | Friend cameo, and it leads straight into Red Scare |

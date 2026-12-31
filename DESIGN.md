@@ -69,6 +69,16 @@ Los Angeles, Department of Moisture. His own client opens with a pitcher over Ia
 Ending: out through the front of the courthouse onto a surfboard, where the jury is already waiting. Not guilty. Not dry.
 Cheese: behind the witness stand.
 
+## Ghost Kitchen (Marco)
+A delivery-only kitchen. The customers come in through the delivery door.
+1. Soft Opening: CHOP finds the nearest zombie, every third chop is a wide one. PAN blocks a bite.
+2. Dinner Rush: couriers run in. Fryer, stove and pass bell become weapons.
+3. Lights Out: one lamp, and line cooks who take six chops or one fryer.
+4. Surprise Inspection: the health inspector and his clipboard. Knives do nothing. Get him to charge into the fryer three times. Slow-motion replay on the third.
+5. Takeout: down the alley with the whole dining room behind, chopping through crates.
+Ending: Minoli pulls up. Marco jumps in.
+Cheese: beside the walk-in fridge.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.
