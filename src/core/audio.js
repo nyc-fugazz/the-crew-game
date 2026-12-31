@@ -90,6 +90,7 @@ const SONGS = {
   kitchen: { bpm: 144, root: 38, prog: [[0, 3, 7, 12], [1, 5, 8, 13], [0, 3, 7, 12], [-2, 1, 6, 10]], bass: [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0], lead: [12, null, 13, 12, null, 7, null, null, 15, null, 13, 12, null, 6, 7, null] },
   red: { bpm: 152, root: 40, prog: [[0, 3, 7, 12], [0, 3, 7, 12], [5, 8, 12, 17], [-5, -1, 2, 7]], bass: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1], lead: [7, null, 12, null, 14, 15, 14, 12, 15, null, 14, null, 12, null, 11, null] },
   tab: { bpm: 112, root: 36, pluck: true, prog: [[0, 3, 7, 10], [5, 8, 12, 15], [0, 3, 7, 10], [-5, -1, 2, 5]], bass: [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1], lead: [null, null, 15, null, 14, null, null, 12, null, null, 10, null, 7, null, null, null] },
+  cheese: { bpm: 148, root: 41, prog: [[0, 3, 7, 12], [-4, 0, 3, 8], [3, 7, 10, 15], [-2, 2, 5, 10]], bass: [1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1], lead: [12, null, 12, 15, null, 14, 12, null, 19, null, 17, 15, null, 14, 10, null] },
   menu: { bpm: 96, root: 43, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [5, 9, 12, 16], [-5, -1, 2, 5]], bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], lead: [null, null, 16, null, null, null, null, 14, null, null, 12, null, null, null, null, null] },
 };
 export class Music {
@@ -126,7 +127,7 @@ export function pick(who, key, tier) {
 export function say(who, text, { shout = 0 } = {}) {
   if (!save.voice || !text || !window.speechSynthesis) return;
   try {
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase().replace(/(.)\1{2,}/g, '$1$1')); const v = ROSTER[who]?.voice || {};
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.toLowerCase().replace(/(.)\1{2,}/g, '$1$1')); const v = ROSTER[who]?.voice || (who === 'bigcheese' ? { pitch: .2, rate: .82 } : {});
     u.pitch = Math.min(2, (v.pitch || 1) + shout * .12); u.rate = (v.rate || 1) + shout * .06; u.volume = 1; u.lang = 'en-US'; speechSynthesis.speak(u);
   } catch { /* no voices on this device */ }
 }

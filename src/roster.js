@@ -137,11 +137,30 @@ Object.assign(LINES, {
 });
 LINES.james = { clips: {}, ...(LINES.james || {}), bill: ['Fifty THOUSAND DOLLARS?!', 'What is ARTISANAL ICE?!'] };
 
+Object.assign(LINES.james, {
+  no: ['No.', 'I said NO cheese.', 'Absolutely not.'], in: ['HOLD the CHEESE!', 'Boundaries!', 'I ordered it WITHOUT!'], no2: ['I SAID NO!', 'It\'s a TEXTURE thing!', 'Not even a LITTLE!', 'I\'m not allergic! I just HATE it!', 'Stop asking!'],
+  cheesed: ['It\'s in my MOUTH!', 'I can TASTE it!', 'It\'s WARM! Why is it WARM?!', 'That was in my EYE!'], call: ['HOLD. THE. CHEESE!'], taste: ['Okay. That\'s... really good.', '...Is that SMOKED?'], secret: ['Tell. No one.'], lose: ['It tastes... like... a party platter.', 'Tell the waiter... I said... no cheese.'],
+});
+const CREW = {
+  wex: { here: ['SOMEBODY SAY DER?!'], in: ['GET DER!', 'I\'m DER!'], no2: ['GRATED! DER!', 'WHO WANTS DER?'], cheesed: ['Not the HAIR!', 'I got der. It got ME.'], call: ['GET DER!'], what: ['What?!'] },
+  fratt: { here: ['I have a PACKAGE for a CHEESE!'], in: ['SIGN HERE!', 'Special DELIVERY!'], no2: ['Return to sender!', 'Undeliverable!'], cheesed: ['It\'s in my SHORTS!', 'That\'s a FEDERAL cheese!'], call: ['SIGNATURE REQUIRED!'] },
+  ian: { here: ['OBJECTION! To DAIRY!'], in: ['Motion to DRENCH!', 'OVERRULED!'], no2: ['Sustained!', 'Inadmissible!'], cheesed: ['I\'m billing you for this suit!', 'Let the record show: gross!'], call: ['I REST MY CASE!'] },
+  mick: { here: ['I brought DRUMS! And no PLAN!'], in: ['ROLL OUT the barrels!', 'Structurally RUDE!'], no2: ['Hammered!', 'That\'s load-bearing cheese!'], cheesed: ['It\'s in the EYES again!', 'Why is it ALWAYS the eyes!'], call: ['NOT A BOAT!'] },
+  marco: { here: ['WHO let cheese in MY kitchen?!'], in: ['FLAMBÉ!', 'BEHIND! HOT!'], no2: ['Eighty-six the gouda!', 'Send it BACK!'], cheesed: ['That\'s not even IMPORTED!', 'Unseasoned!'], call: ['ORDER UP!'] },
+  minoli: { here: ['Get in. We\'re going cheese hunting.'], in: ['MOVE IT!', 'Short THIS!'], no2: ['Sell! SELL!', 'Bear market, baby!'], cheesed: ['On the LEATHER?!', 'That\'s coming out of dividends!'], call: ['MARKET\'S CLOSED!'] },
+  romo: { here: ['I brought your BILL, James.'], in: ['Who\'s PAYING for this?', 'It\'s on THEM!'], no2: ['Put it on the tab!', 'Declined!'], cheesed: ['I am NOT paying for that!', 'My good SHIRT!'], call: ['CHECK PLEASE!'], tab: ['So... are we good on the tab?'] },
+}; for (const k in CREW) Object.assign(LINES[k], CREW[k]);
+Object.assign(LINES, {
+  bigcheese: { clips: {}, offer: ['EAT ONE SLICE, AND THE TAB IS FORGIVEN.'], boss: ['I WATCHED YOU. IN EVERY LEVEL.', 'YOU WILL TRY ONE BITE.'], roll: ['HERE COMES THE AIRPLANE!', 'I AM ON A ROLL!', 'OPEN WIDE!'], spit: ['FREE SAMPLES!', 'IT PAIRS WITH FEAR!'], tired: ['I need to breathe...', 'I am room temperature...'], bill: ['FIFTY THOUSAND DOLLARS?!'], mad: ['NOW I\'M SHARP!', 'YOU HAVE MADE ME BITTER!'], down: ['I... AM... CRUMBLING!'], forgiven: ['...forgiven.'] },
+  server: { clips: {}, try: ['TRY THE GOUDA!', 'JUST ONE BITE!', 'IT\'S AGED! LIKE ME!', 'YOU CAN\'T EVEN TASTE IT!'], fine: ['MORE FOR ME!', 'I went to SCHOOL for this!', 'You\'re missing OUT!'] },
+});
+
 /** Words each level uses on the pause, fail and results screens. */
 export const WORDS = {
   wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
   fratt: { pause: 'The snow has stopped in midair. The dogs have not blinked.', fail: 'Not<br>delivered', win: 'Special<br>delivery', missed: ' Something yellow was watching from the sidewalk.', loading: ['Salting the stoops', 'Briefing the dogs', 'Losing one package on purpose', 'Ironing the shorts'] },
   ian: { pause: 'Court is in recess. The water is still in the air.', fail: 'Held in<br>contempt', win: 'Case<br>dismissed', missed: ' Something cheesy sat behind the witness stand.', loading: ['Filling the pitchers', 'Swearing in the jury (they swear a lot)', 'Pressing the suit. Pointlessly', 'Teaching the shark about torts'] },
+  james: { pause: 'The cheese is sweating. So are you.', fail: 'You<br>tried it', win: 'Cheese:<br>held', missed: ' Something cheesy was hiding by the vat.', loading: ['Waking the gouda', 'Rounding up all eight of you', 'Asking for it without cheese', 'It came with cheese'] },
   romo: { pause: 'Pausing is $40 a minute.', fail: 'Card<br>declined', win: 'Check<br>please', missed: ' Something cheesy sat by the end of the bar.', loading: ['Chilling the artisanal ice', 'Gluing on sequins', 'Adding a service charge', 'Adding a service charge to the service charge'] },
   minoli: { pause: 'Double parked. It\'s fine. It\'s New York.', fail: 'Towed', win: 'Market<br>open', missed: ' Something cheesy was on the shoulder of the FDR.', loading: ['Warming up the engine', 'Printing 40,000 pamphlets', 'Feeding the bodega cat', 'Finding parking (lol)'] },
   marco: { pause: 'The kitchen holds its breath. So do they. They don\'t need it.', fail: 'You\'re the<br>special', win: 'Service<br>survived', missed: ' Something cheesy aged behind the fridge.', loading: ['Sharpening the knife', 'Preheating the fryer', 'Unplugging the printer. It is still printing', 'Seating the undead'] },
@@ -156,5 +175,5 @@ export const LEVELS = [
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: true, par: [0, 22000, 38000] },
   { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: true, par: [0, 21000, 38000] },
   { id: 'romo', title: 'The Tab', place: 'A club that itemizes', blurb: 'The bill is $50,000. The back door is 200 feet away.', ready: true, par: [0, 22000, 38000] },
-  { id: 'james', title: 'Hold the Cheese', place: 'The Creamery', blurb: 'It was watching the whole time.', ready: false },
+  { id: 'james', title: 'Hold the Cheese', place: 'The Creamery', blurb: 'One man said no. The cheese took it personally. Bring everyone.', ready: true, par: [0, 50000, 85000] },
 ];

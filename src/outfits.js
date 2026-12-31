@@ -32,6 +32,11 @@ export const OUTFITS = {
     { id: 'gold', name: 'Gold Card (Expired)', need: 'Earn 3 stars', ok: () => (save.levels.romo?.stars || 0) >= 3, dark: '#ffb52e' },
     { id: 'cheddar', name: 'The Big Cheese', need: 'Find the cheese', ok: () => !!save.cheese.romo, dark: '#ff7f1a' },
   ],
+  james: [
+    { id: 'classic', name: 'Denim Boundaries', need: 'Always yours' },
+    { id: 'gold', name: 'Solid Gold No', need: 'Earn 3 stars', ok: () => (save.levels.james?.stars || 0) >= 3, dark: '#ffb52e' },
+    { id: 'cheddar', name: 'If You Can\'t Beat Them', need: 'Find the cheese', ok: () => !!save.cheese.james, dark: '#ff7f1a' },
+  ],
 };
 export const unlocked = (who) => (OUTFITS[who] || []).filter((o) => !o.ok || o.ok());
 // The clothes are painted into one picture, so an outfit recolours the dark fabric (never skin, chain or shoes) by where it sits on the body.

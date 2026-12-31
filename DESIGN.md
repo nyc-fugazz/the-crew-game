@@ -97,6 +97,15 @@ A club called The Overdraft, front to back, with the bill on a giant screen in e
 Ending: the showgirls have robbed the place. The bill goes to James.
 Cheese: by the far end of the bar on the main floor.
 
+## Level 8: Hold the Cheese
+James refuses one slice. A giant cheese takes it personally.
+1. The Tasting: cubes and pushy sample waiters. Wex kicks the door in.
+2. Fondue Me Once: a pot that spits. Fratt, Ian and Mick arrive.
+3. The Intervention: rolling wheels, string-cheese whips, oozing brie, waiters. Marco, Minoli and Romo arrive.
+4. The Big Cheese: dodge the roll, the spit and the jump, then hit him while he is dizzy.
+5. Roll Call: a close-up and one timed hit for each of the eight.
+Ending: the tab is forgiven, a crumb lands in James's mouth, and everyone poses for the group photo.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.

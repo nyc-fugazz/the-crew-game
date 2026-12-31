@@ -59,3 +59,10 @@ Changes to James's original plan, and why.
 | 53 | The showgirls are comedians and thieves in full sequin jumpsuits, and they are the ones who run the escape | They are characters, not scenery |
 | 54 | Romo has to collect his phone, keys, coat, credit card and dignity before the doors open | Otherwise you can just run for it |
 | 55 | James gets stuck with the bill | It sets up his finale |
+| 56 | In the finale you control one person at a time; TAG brings in the next friend with their signature move | Two buttons is the limit on a phone, and everyone gets used |
+| 57 | All eight join during the finale whether or not you unlocked them another way | Reaching it means finishing every other level anyway |
+| 58 | Each friend arrives with a face close-up and their name | The last level is where everyone gets their shot |
+| 59 | Every hidden cheese found takes a chunk off the boss's health, up to about 30% | Rewards hunting without making it required |
+| 60 | The boss is beaten by a roll call: one timed hit each, James last. It cannot be failed | After the hardest fight, the ending should be a party |
+| 61 | One slow-motion replay, for the final hit | The brief said not to overdo them |
+| 62 | James finally tastes the cheese, and likes it | It is the only ending that would really hurt him |

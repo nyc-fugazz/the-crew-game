@@ -9,7 +9,7 @@ import { audio } from './core/audio.js';
 import { save, record } from './core/save.js';
 import { LEVELS } from './roster.js';
 import { wear } from './outfits.js';
-const LOADERS = { wex: () => import('./levels/wex.js').then((m) => m.WexLevel), mick: () => import('./levels/mick.js').then((m) => m.MickLevel), fratt: () => import('./levels/fratt.js').then((m) => m.FrattLevel), ian: () => import('./levels/ian.js').then((m) => m.IanLevel), marco: () => import('./levels/marco.js').then((m) => m.MarcoLevel), minoli: () => import('./levels/minoli.js').then((m) => m.MinoliLevel), romo: () => import('./levels/romo.js').then((m) => m.RomoLevel) };
+const LOADERS = { wex: () => import('./levels/wex.js').then((m) => m.WexLevel), mick: () => import('./levels/mick.js').then((m) => m.MickLevel), fratt: () => import('./levels/fratt.js').then((m) => m.FrattLevel), ian: () => import('./levels/ian.js').then((m) => m.IanLevel), marco: () => import('./levels/marco.js').then((m) => m.MarcoLevel), minoli: () => import('./levels/minoli.js').then((m) => m.MinoliLevel), romo: () => import('./levels/romo.js').then((m) => m.RomoLevel), james: () => import('./levels/james.js').then((m) => m.JamesLevel) };
 const q = new URLSearchParams(location.search), dev = { demo: +q.get('demo') || 0 };
 let playing = false, id = null, token = 0;
 ui.go = {
@@ -25,7 +25,7 @@ ui.go = {
   pause() { if (!playing || engine.paused || !['play'].includes(engine.level?.mode)) return; engine.paused = true; audio.suspend(); engine.level.pad?.show(false); ui.pause(() => { ui.clear(); engine.level?.pad?.show(true); audio.resume(); engine.paused = false; }, () => { audio.resume(); ui.go.map(); }, () => { audio.resume(); ui.go.play(id); }); },
   retry(easy) { const lv = engine.level; if (easy) lv.goEasy(); lv.retry(); },
 };
-ui.done = (r) => { playing = false; const l = LEVELS.find((x) => x.id === r.id); r.stars = starsFor(l, r.score); const rec = record(r.id, r); ui.results(l, r, rec, nextReady(r.id) ? 'Next level' : 'To the map'); };
+ui.done = (r) => { playing = false; const l = LEVELS.find((x) => x.id === r.id); r.stars = starsFor(l, r.score); const rec = record(r.id, r); ui.results(l, r, rec, nextReady(r.id) ? 'Next level' : 'Roll credits'); };
 addEventListener('pointerdown', (e) => { if (playing && !engine.paused && e.target.id === 'c') { audio.unlock(); engine.level?.tap?.(e.clientX, e.clientY); } }, { passive: true });
 addEventListener('keydown', (e) => { if (e.repeat) return; if (e.code === 'Escape' || e.code === 'KeyP') ui.go.pause(); else if (playing && !engine.paused && ['Space', 'Enter', 'KeyJ'].includes(e.code)) { e.preventDefault(); if (engine.level?.tap) engine.level.tap(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) ui.go.pause(); }); document.addEventListener('gesturestart', (e) => e.preventDefault()); document.addEventListener('contextmenu', (e) => e.preventDefault());

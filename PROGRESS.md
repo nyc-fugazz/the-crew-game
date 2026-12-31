@@ -9,7 +9,7 @@
 | 5 | Marco, Ghost Kitchen | Playable start to finish |
 | 6 | Minoli, Red Scare | Playable start to finish |
 | 7 | Romo, The Tab | Playable start to finish |
-| 8 | James, Hold the Cheese (everyone plays) | Not started |
+| 8 | James, Hold the Cheese (everyone plays) | Playable start to finish |
 
 ## Working now
 Password screen (remembered on each device), title, map with all eight faces, credits, intro cards, results, scoring,
