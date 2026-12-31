@@ -55,6 +55,11 @@ The dancers are adult showgirls in sequins, feathers and capes, and the smartest
 secretly running the escape. Distractions are a bachelorette party and a man pitching his podcast.
 Adult language and innuendo; no sexualized character design.
 
+### 2. Neither Snow Nor Rain
+One long brownstone block in a blizzard, seen from behind. Follow the glowing doorstep, deliver before the truck leaves.
+Acts: dogs and ice; porch pirates who grab the parcel and run; Blamazon drivers throwing boxes at marked spots; then a
+package bigger than Fratt, used as a battering ram on the hub boss. First dog befriended follows him for the rest of the level.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.

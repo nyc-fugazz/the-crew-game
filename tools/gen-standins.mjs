@@ -305,7 +305,7 @@ function person(o) {
     }
     return d;
   };
-  const top = mesh(shirt, V(-.62, .84, -.21), V(.62, 1.53, .24), .0112 * q);
+  const top = mesh(shirt, V(-.66, .84, -.30), V(.66, 1.53, .36), .0112 * q);
   const side = (p) => (p[0] > 0 ? 'Left' : 'Right');
   skin(top, (p) => {
     const s = side(p), ax = Math.abs(p[0]);
@@ -373,7 +373,7 @@ function person(o) {
     }
     return smax(d, p[1] - 1.035, .01);
   };
-  const leg = mesh(pants, V(-.27, .05, -.17), V(.27, 1.06, .18), .0135 * q);
+  const leg = mesh(pants, V(-.32, .05, -.23), V(.32, 1.06, .24), .0135 * q);
   skin(leg, (p) => {
     const s = side(p), ax = Math.abs(p[0]);
     const h = sstep(.86, .98, p[1] + (.09 - ax) * .5), kn = sstep(.565, .445, p[1]), mid = .5 + .5 * sstep(0, .035, ax), o2 = s === 'Left' ? 'Right' : 'Left';
@@ -562,9 +562,15 @@ const CAST = {
   crowd_a: [{ detail: 2.4, skin: T1, hair: BK, hairStyle: 'short', collar: 'tee', sleeve: .55 }, { top: [1, 1, 1], bottom: [.12, .13, .2], shoes: [.8, .8, .8], lens: [.05, .05, .06], frame: [.1, .1, .1] }],
   crowd_b: [{ detail: 2.4, skin: T3, hair: DB, hairStyle: 'long', collar: 'tee', sleeve: .4, shoulders: .88, bulk: .86, hips: .98 }, { top: [1, 1, 1], bottom: [.8, .8, .78], shoes: [.8, .8, .8], lens: [.05, .05, .06], frame: [.1, .1, .1] }],
   crowd_c: [{ detail: 2.4, skin: T4, hair: BK, hairStyle: 'curly', collar: 'tee', sleeve: .55, bulk: 1.08, belly: .3, shorts: true }, { top: [1, 1, 1], bottom: [.3, .28, .25], shoes: [.8, .8, .8], lens: [.05, .05, .06], frame: [.1, .1, .1] }],
+  // side characters that stand close to the camera: jurors, agents, bouncers, cooks. Also nobody in particular.
+  npc_suit: [{ near: 1, skin: T3, hair: BK, hairStyle: 'fade', collar: 'suit', sleeve: 1.92, hem: .84, bulk: 1.06, trim: [.8, .8, .8] }, { top: [1, 1, 1], lapel: [.8, .8, .8], bottom: [1, 1, 1], shoes: [.06, .05, .05], lens: [.05, .05, .05], frame: [.05, .05, .05] }],
+  npc_man: [{ near: 1, skin: T3, hair: DB, hairStyle: 'short', collar: 'tee', sleeve: 1.92, shades: false, trim: [.9, .9, .9] }, { top: [1, 1, 1], bottom: [1, 1, 1], shoes: [.2, .18, .17] }],
+  npc_woman: [{ near: 1, skin: T3, hair: BR, hairStyle: 'long', collar: 'camp', sleeve: 1.9, shoulders: .88, bulk: .86, hips: .98, shades: false, trim: [.95, .95, .95] }, { top: [1, 1, 1], bottom: [1, 1, 1], shoes: [.2, .18, .17] }],
+  npc_big: [{ near: 1, skin: T3, hair: BK, hairStyle: 'fade', beard: true, collar: 'tee', sleeve: 1.92, bulk: 1.42, belly: 1.5, shoulders: 1.14, shades: false }, { top: [1, 1, 1], bottom: [1, 1, 1], shoes: [.1, .09, .09] }],
+  npc_star: [{ near: 1, skin: T3, hair: RD, hairStyle: 'big', collar: 'tee', sleeve: 1.92, shoulders: .9, bulk: .9, shades: false, hem: .93, tuck: true }, { top: [1, 1, 1], bottom: [1, 1, 1], shoes: [1, 1, 1] }],
 };
 const want = process.argv.slice(2);
 fs.mkdirSync('public/models', { recursive: true });
 for (const [n, [o, c]] of Object.entries(CAST)) if (!want.length || want.includes(n)) {
-  const p = person(o); glb(p, c, `public/models/${n}.glb`, o.detail ? [.13, .06] : [.55, .01]);
+  const p = person(o); glb(p, c, `public/models/${n}.glb`, o.near ? [.2, .02] : o.detail ? [.13, .06] : [.55, .01]);
 }

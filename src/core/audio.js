@@ -61,12 +61,35 @@ export const fx = new Proxy({
   boom(t) { osc('sine', 110, t, 1.1, 1.3, sfx, { to: 24 }); noise(t, .9, .9, sfx, { type: 'lowpass', f: 1900, to: 90, wet: .8 }); },
   riser(t, d = 1.8) { noise(t, d, .3, sfx, { f: 300, to: 7000, q: 2, a: d * .9 }); osc('sawtooth', 110, t, d, .09, sfx, { a: d * .9, to: 880 }); },
   moo(t) { osc('sawtooth', 120, t, 1, .22, sfx, { a: .2, to: 88, wet: .7 }); },
+  bell(t) { [[79, 0], [75, .2]].forEach(([n, d]) => { osc('sine', hz(n), t + d, .7, .4, sfx, { wet: .5 }); osc('sine', hz(n + 24), t + d, .25, .1, sfx, { wet: .5 }); }); },
+  alarm(t) { for (let i = 0; i < 4; i++) osc('square', i % 2 ? 740 : 988, t + i * .09, .08, .16, sfx, { wet: .3 }); },
+  woof(t, k = 'dash') { const f = { tiny: 720, dash: 380, big: 170, pal: 300 }[k] || 340; for (const d of k === 'tiny' ? [0, .11, .2] : [0, .16]) { osc('sawtooth', f, t + d, .1, .32, sfx, { to: f * .5, a: .006, wet: .2 }); noise(t + d, .08, .3, sfx, { f: f * 3, q: 1.2 }); } },
+  gavel(t) { for (const d of [0, .17]) { osc('triangle', 310, t + d, .09, .9, sfx, { to: 120, wet: .4 }); noise(t + d, .05, .7, sfx, { f: 1200, q: .7, wet: .3 }); } },
+  splash(t, v = 1) { noise(t, .5, .7 * v, sfx, { f: 900, to: 3200, q: .6, a: .01, wet: .3 }); noise(t + .03, .3, .5 * v, sfx, { type: 'lowpass', f: 700, to: 200 }); for (let i = 0; i < 3; i++) osc('sine', 500 + Math.random() * 500, t + .1 + i * .06, .07, .1 * v, sfx, { to: 1300 }); },
+  spray(t) { noise(t, .3, .16, sfx, { f: 3800, q: .4, a: .05 }); },
+  printer(t) { for (let i = 0; i < 9; i++) { noise(t + i * .055, .035, .32, sfx, { f: 2600 + (i % 3) * 500, q: 3 }); osc('square', 300 + (i % 2) * 60, t + i * .055, .03, .06, sfx); } noise(t + .56, .12, .5, sfx, { type: 'highpass', f: 3500 }); },
+  chop(t) { noise(t, .07, .6, sfx, { f: 3000, to: 900, q: .9 }); osc('triangle', 210, t + .03, .09, .8, sfx, { to: 70 }); osc('triangle', 2400, t, .12, .1, sfx, { to: 1900, wet: .5 }); },
+  pan(t) { [420, 1130, 1790, 2660].forEach((f, i) => osc('triangle', f, t, .7 - i * .12, .35 / (i + 1), sfx, { to: f * .985, wet: .5 })); noise(t, .05, .6, sfx, { f: 2000, q: .8 }); },
+  sizzle(t) { noise(t, 1.2, .4, sfx, { f: 5200, q: .5, a: .04, wet: .2 }); noise(t, .8, .4, sfx, { type: 'lowpass', f: 900, to: 200 }); },
+  groan(t) { const f = 80 + Math.random() * 50; osc('sawtooth', f, t, .8, .16, sfx, { a: .15, to: f * .7, wet: .6 }); osc('sawtooth', f * 1.51, t, .6, .06, sfx, { a: .2, to: f, wet: .6 }); },
+  register(t) { noise(t, .06, .4, sfx, { f: 2400, q: 2 }); [88, 93, 100].forEach((n, i) => osc('triangle', hz(n), t + .07 + i * .04, .35, .3, sfx, { wet: .6 })); noise(t + .1, .2, .25, sfx, { type: 'highpass', f: 6000 }); },
+  siren(t) { osc('sawtooth', 520, t, .9, .12, sfx, { a: .05, to: 980, slide: .45, wet: .5 }); },
+  rotor(t) { osc('sine', 85, t, .07, .5, sfx, { to: 40 }); noise(t, .06, .3, sfx, { type: 'lowpass', f: 500, to: 120 }); },
+  skid(t) { noise(t, .4, .35, sfx, { f: 2300, to: 1500, q: 6, a: .02, wet: .2 }); },
+  crash(t) { noise(t, .7, .9, sfx, { f: 1400, to: 300, q: .5, wet: .5 }); osc('sine', 130, t, .5, 1, sfx, { to: 30 }); for (let i = 0; i < 5; i++) osc('triangle', 1500 + Math.random() * 2500, t + .05 + Math.random() * .3, .16, .12, sfx, { wet: .6 }); },
+  what(t) { osc('square', 392, t, .1, .16, sfx, { wet: .3 }); osc('square', 587, t + .1, .28, .2, sfx, { to: 622, wet: .4 }); },
+  wahwah(t) { [62, 61, 60, 58].forEach((n, i) => osc('sawtooth', hz(n), t + i * .24, i === 3 ? .7 : .2, .16, sfx, { a: .03, to: hz(n - .4), wet: .4 })); },
 }, { get: (o, k) => (...a) => { if (ctx && ctx.state === 'running' && save.sfx) o[k](ctx.currentTime + .001, ...a); } });
 
 // ---- music. Driven by game time so freeze-frames stop the band too.
 const SONGS = {
   river: { bpm: 138, root: 43, pluck: true, prog: [[0, 4, 7, 12], [0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19]], bass: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0], lead: [12, 16, 19, 16, 12, 14, 16, 19, 21, 19, 16, 14, 12, null, 7, 9] },
   sardina: { bpm: 124, root: 45, prog: [[0, 3, 7, 10], [-4, 0, 3, 7], [3, 7, 10, 14], [-2, 2, 5, 9]], bass: [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0], lead: [12, null, null, 15, null, null, 14, null, 10, null, null, 12, null, 7, null, null] },
+  mail: { bpm: 132, root: 40, prog: [[0, 3, 7, 12], [5, 8, 12, 15], [-2, 2, 5, 10], [3, 7, 10, 15]], bass: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0], lead: [12, null, 15, 12, null, 10, null, 7, 12, null, 15, 17, null, 15, 12, null] },
+  court: { bpm: 120, root: 41, pluck: true, prog: [[0, 4, 7, 12], [-3, 0, 4, 9], [5, 9, 12, 17], [-5, -1, 2, 7]], bass: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0], lead: [12, null, 12, 14, 16, null, 12, null, 19, null, 16, null, 14, null, 11, null] },
+  kitchen: { bpm: 144, root: 38, prog: [[0, 3, 7, 12], [1, 5, 8, 13], [0, 3, 7, 12], [-2, 1, 6, 10]], bass: [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0], lead: [12, null, 13, 12, null, 7, null, null, 15, null, 13, 12, null, 6, 7, null] },
+  red: { bpm: 152, root: 40, prog: [[0, 3, 7, 12], [0, 3, 7, 12], [5, 8, 12, 17], [-5, -1, 2, 7]], bass: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1], lead: [7, null, 12, null, 14, 15, 14, 12, 15, null, 14, null, 12, null, 11, null] },
+  tab: { bpm: 112, root: 36, pluck: true, prog: [[0, 3, 7, 10], [5, 8, 12, 15], [0, 3, 7, 10], [-5, -1, 2, 5]], bass: [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1], lead: [null, null, 15, null, 14, null, null, 12, null, null, 10, null, 7, null, null, null] },
   menu: { bpm: 96, root: 43, prog: [[0, 4, 7, 11], [-3, 0, 4, 7], [5, 9, 12, 16], [-5, -1, 2, 5]], bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], lead: [null, null, 16, null, null, null, null, 14, null, null, 12, null, null, null, null, null] },
 };
 export class Music {

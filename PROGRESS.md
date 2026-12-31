@@ -3,8 +3,8 @@
 | Plays | Level | Status |
 |---|---|---|
 | 1 | Wex, Get Der | Playable start to finish |
-| 2 | Fratt, Neither Snow Nor Rain | Next |
-| 3 | Ian, Order in the Court | Not started |
+| 2 | Fratt, Neither Snow Nor Rain | Playable start to finish |
+| 3 | Ian, Order in the Court | Next |
 | 4 | Mick, Sink or Swim | Playable start to finish |
 | 5 | Marco, Ghost Kitchen | Not started |
 | 6 | Minoli, Red Scare | Not started |
@@ -21,5 +21,5 @@ All eight approved characters are in the game as 3D people sharing one set of an
 - Recorded voice lines (the device's robot voice stands in)
 
 ## Tested
-Automated full runs of both levels, plus fail, retry, pause, keyboard, replay skip and outfits, in Chrome at iPhone sizes.
+Automated full runs of every finished level, plus fail, retry, pause, keyboard, replay skip and outfits, in Chrome at iPhone sizes.
 57 to 60 fps on average at full quality on a Windows laptop at iPhone resolution with the CPU slowed 4x; brief dips to about 30. Not yet measured on a real iPhone.

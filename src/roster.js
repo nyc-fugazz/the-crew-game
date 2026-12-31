@@ -49,15 +49,36 @@ Object.assign(LINES, {
   },
 });
 
+Object.assign(LINES, {
+  fratt: {
+    clips: {},
+    sent: ['Mail\'s here! Legally!', 'Sign nothing. I was never here.', 'Special delivery. Everyone\'s special.', 'That one was ticking. Kidding.', 'Shorts in February, baby!', 'You\'re welcome, Brenda.'],
+    dog: ['NOT THE CALVES!', 'My GOOD shorts!', 'He smells the biscuits!', 'Why is he wearing a SWEATER?!'],
+    pal: ['I have a dog now. This is my dog.', 'He CHOSE me. You all saw it.'],
+    dog2: ['Who\'s a good felony?', 'Yes. Yes you are.', 'One more friend. Zero more biscuits.'],
+    shove: ['Return to SENDER!', 'That is a FEDERAL OFFENSE!', 'Tampering! TAMPERING!', 'Neither snow, nor YOU!'],
+    robbed: ['That was somebody\'s garlic bread!', 'I had ONE job. Eight times.'],
+    box: ['I\'ve been... delivered.', 'Free shipping, my ass!', 'Ow! That one had a brick in it!'],
+    boss: ['SIGNATURE! REQUIRED!'], ice: ['Whoa whoa whoa whoa.', 'I meant to do that!', 'Black ice! White ice! ALL ICE!'], late: ['Gary! GARY! WAIT!', 'Do NOT leave me with the dogs!'],
+    huge: ['Biggest package I\'ve ever handled.'],
+    win: ['Neither snow. Nor rain. Nor Kevin.', 'It was ONE plank. In THAT box.'], lose: ['Tell the post office... I want... hazard pay.', 'Leave me on... a dry... porch.'],
+  },
+  pirate: { clips: {}, grab: ['Finders keepers!', 'It says Current Resident! I\'m current!', 'Yoink!', 'I\'m also a neighbor! Technically!'] },
+  driver: { clips: {}, taunt: ['Same day, loser!', 'I haven\'t peed since Tuesday!', 'Left it with a neighbor!', 'Rate me five stars!'] },
+  boss4: { clips: {}, hello: ['Nobody delivers on my block but me!'], taunt: ['You\'ve been outsourced!', 'Your route is MY route!', 'I know where everyone lives!'], ow: ['My quarterly targets!', 'I want to speak to MY manager!'] },
+});
+Object.assign(LINES.mick, { plank: ['MY PLANK! It\'s HERE!'] });
+
 /** Words each level uses on the pause, fail and results screens. */
 export const WORDS = {
   wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
+  fratt: { pause: 'The snow has stopped in midair. The dogs have not blinked.', fail: 'Not<br>delivered', win: 'Special<br>delivery', missed: ' Something yellow was watching from the sidewalk.', loading: ['Salting the stoops', 'Briefing the dogs', 'Losing one package on purpose', 'Ironing the shorts'] },
   mick: { pause: 'The river has agreed to wait. The plank has not.', fail: 'Mostly<br>sank', win: 'Mostly<br>floated', missed: ' Something cheesy paddled past you.', loading: ['Emptying the pickle drums', 'Locating the plank', 'Asking the rowing team to leave', 'Squeezing a test lemon'] },
 };
 
 export const LEVELS = [
   { id: 'wex', title: 'Get Der', place: 'Club Sardina, Barcelona', blurb: 'Things are being thrown at Wex. Nobody will say why. Tap when the ring closes.', ready: true, par: [0, 35000, 65000] },
-  { id: 'fratt', title: 'Neither Snow Nor Rain', place: 'New York, worst day of the year', blurb: 'Eight doorsteps. One blizzard. Several dogs with opinions.', ready: false },
+  { id: 'fratt', title: 'Neither Snow Nor Rain', place: 'New York, worst day of the year', blurb: 'Eight doorsteps. One blizzard. Several dogs with opinions.', ready: true, par: [0, 18000, 34000] },
   { id: 'ian', title: 'Order in the Court', place: 'Los Angeles, Dept. of Moisture', blurb: 'His own client opens with a pitcher of water. It escalates.', ready: false },
   { id: 'mick', title: 'Sink or Swim', place: 'A river. Technically a class', blurb: 'Six pickle drums, one plank, one hammer. Keep it floating until it is a waterfall\'s problem.', ready: true, par: [0, 28000, 50000] },
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: false },

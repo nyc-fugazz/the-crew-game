@@ -31,3 +31,9 @@ Changes to James's original plan, and why.
 | 25 | One slow-motion replay per level, two at most, and a tap skips it | They stay special |
 | 26 | Every level opens on the person's face and has one more close-up during play | Everyone gets a hero shot |
 | 27 | Sneaker logos painted out | No real brands |
+| 28 | One shared base for every walk-around level (`src/core/stage.js`) | Movement, camera, danger markers, scoring, checkpoints and close-ups behave the same everywhere |
+| 29 | Fratt throws the mail to the door instead of climbing the steps | Keeps the run moving on a phone |
+| 30 | If the truck timer runs out it costs a heart, not the level | Funny pressure without an instant fail |
+| 31 | No dog is ever hit. Dodge them or win them over with a biscuit | Obviously |
+| 32 | The enormous package turns out to be Mick's one plank | Friend cameo, and it sets up his level |
+| 33 | Five new side characters, nobody in particular | Pirates, drivers, jurors, agents and bouncers stand close to the camera, so they needed real faces |
