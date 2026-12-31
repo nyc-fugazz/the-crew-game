@@ -7,8 +7,8 @@
 | 3 | Ian, Order in the Court | Playable start to finish |
 | 4 | Mick, Sink or Swim | Playable start to finish |
 | 5 | Marco, Ghost Kitchen | Playable start to finish |
-| 6 | Minoli, Red Scare | Next |
-| 7 | Romo, The Tab | Not started |
+| 6 | Minoli, Red Scare | Playable start to finish |
+| 7 | Romo, The Tab | Next |
 | 8 | James, Hold the Cheese (everyone plays) | Not started |
 
 ## Working now

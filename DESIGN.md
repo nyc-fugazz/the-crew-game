@@ -79,6 +79,15 @@ A delivery-only kitchen. The customers come in through the delivery door.
 Ending: Minoli pulls up. Marco jumps in.
 Cheese: beside the walk-in fridge.
 
+## Red Scare (Minoli)
+A blue convertible, from Times Square to Wall Street, with Marco in the passenger seat.
+1. Times Scare: dodge taxis and vans, BOOST into the black cars.
+2. The FDR: the helicopter drops red canisters. WIPERS clear the pamphlets.
+3. Shortcut: Chinatown, straight through every open bodega. Fruit stands are legal to hit.
+4. Red October-ish: three ramps, three boosts, one helicopter. Slow-motion replay on the last.
+Ending: the opening bell.
+Cheese: on the right shoulder of the FDR, about halfway.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.

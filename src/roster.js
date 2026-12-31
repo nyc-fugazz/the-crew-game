@@ -105,11 +105,26 @@ Object.assign(LINES, {
 });
 LINES.minoli = { clips: {}, ...(LINES.minoli || {}), pickup: ['You smell like dead people. Get in.', 'Is that oil? On MY seats?'] };
 
+Object.assign(LINES.minoli, {
+  go: ['Seatbelt. Or don\'t. I\'m not a cop.', 'Hold on to your apron.'], short: ['I know a SHORTCUT!', 'Trust me. I have a guy.'],
+  boost: ['MOVE IT!', 'I\'m DRIVING here!', 'See ya!'], ram: ['Capitalism, baby!', 'That\'s MY lane!', 'Trickle down THIS!', 'Tell Moscow I said hi!'],
+  paper: ['I can\'t see! And I disagree!', 'Not reading that!', 'Who still PRINTS?!'], bodega: ['Bacon egg and cheese! TO GO!', 'Hi kitty! Sorry kitty!', 'Put it on my TAB!'], jump: ['HOLD ON!', 'FREE MARKEEEET!'],
+  taxi: ['Off duty MY ASS!', 'That cab came out of nowhere!'], wall: ['It was like that when I got here!', 'My PAINT!'], bomb: ['They\'re bombing us with LITERATURE!', 'Ow! Paper cut!'],
+  win1: ['CLASS DISMISSED!'], win: ['MARKET\'S OPEN, COMRADES!', 'DING DING, LOSERS!'], lose: ['Tell my mechanic... I loved him.', 'At least... it\'s... a lease.'],
+});
+LINES.minoli.ramHurt = ['Watch the PAINT!'];
+Object.assign(LINES.marco, { ramp: ['Is that a RAMP? No. NO.'], ride: ['I\'m gonna be sick', 'Red light. RED LIGHT', 'I left the stove on', 'My knees!', 'Is this legal?'], market: ['I\'d like to sell... my seat.', 'Can we walk home?'] });
+Object.assign(LINES, {
+  agent: { clips: {}, taunt: ['SHARE THE ROAD, COMRADE!', 'YOUR CAR IS OUR CAR!', 'TAKE A PAMPHLET!', 'WE HAVE SNACKS! FOR EVERYONE!'] },
+  general: { clips: {}, hello: ['CITIZEN! PULL OVER AND SHARE!'], boss: ['THE PEOPLE DEMAND YOUR CONVERTIBLE!'], ow: ['MY DEPOSIT!', 'THAT WAS A RENTAL!'] },
+});
+
 /** Words each level uses on the pause, fail and results screens. */
 export const WORDS = {
   wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
   fratt: { pause: 'The snow has stopped in midair. The dogs have not blinked.', fail: 'Not<br>delivered', win: 'Special<br>delivery', missed: ' Something yellow was watching from the sidewalk.', loading: ['Salting the stoops', 'Briefing the dogs', 'Losing one package on purpose', 'Ironing the shorts'] },
   ian: { pause: 'Court is in recess. The water is still in the air.', fail: 'Held in<br>contempt', win: 'Case<br>dismissed', missed: ' Something cheesy sat behind the witness stand.', loading: ['Filling the pitchers', 'Swearing in the jury (they swear a lot)', 'Pressing the suit. Pointlessly', 'Teaching the shark about torts'] },
+  minoli: { pause: 'Double parked. It\'s fine. It\'s New York.', fail: 'Towed', win: 'Market<br>open', missed: ' Something cheesy was on the shoulder of the FDR.', loading: ['Warming up the engine', 'Printing 40,000 pamphlets', 'Feeding the bodega cat', 'Finding parking (lol)'] },
   marco: { pause: 'The kitchen holds its breath. So do they. They don\'t need it.', fail: 'You\'re the<br>special', win: 'Service<br>survived', missed: ' Something cheesy aged behind the fridge.', loading: ['Sharpening the knife', 'Preheating the fryer', 'Unplugging the printer. It is still printing', 'Seating the undead'] },
   mick: { pause: 'The river has agreed to wait. The plank has not.', fail: 'Mostly<br>sank', win: 'Mostly<br>floated', missed: ' Something cheesy paddled past you.', loading: ['Emptying the pickle drums', 'Locating the plank', 'Asking the rowing team to leave', 'Squeezing a test lemon'] },
 };
@@ -120,7 +135,7 @@ export const LEVELS = [
   { id: 'ian', title: 'Order in the Court', place: 'Los Angeles, Dept. of Moisture', blurb: 'His own client opens with a pitcher of water. It escalates.', ready: true, par: [0, 22000, 42000] },
   { id: 'mick', title: 'Sink or Swim', place: 'A river. Technically a class', blurb: 'Six pickle drums, one plank, one hammer. Keep it floating until it is a waterfall\'s problem.', ready: true, par: [0, 28000, 50000] },
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: true, par: [0, 22000, 38000] },
-  { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: false },
+  { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: true, par: [0, 21000, 38000] },
   { id: 'romo', title: 'The Tab', place: 'A club that itemizes', blurb: 'The bill is $50,000. The back door is 200 feet away.', ready: false },
   { id: 'james', title: 'Hold the Cheese', place: 'The Creamery', blurb: 'It was watching the whole time.', ready: false },
 ];

@@ -48,3 +48,9 @@ Changes to James's original plan, and why.
 | 42 | Printed tickets change the rules of a wave: runners, a greasy floor, lights out | The cursed printer should matter |
 | 43 | The inspector always charges after a slam, and a charge aimed close to the fryer counts | Nobody should get cornered or miss by a hair |
 | 44 | The level ends with a run down the alley and Minoli's car | Friend cameo, and it leads straight into Red Scare |
+| 45 | The car drives itself forward; the thumb only steers | Free driving on a phone is a crash simulator |
+| 46 | BOOST is the attack: black cars break, everything else breaks you | One rule, one button |
+| 47 | Pamphlets cover part of the screen, never the whole road, and blow off by themselves after six seconds | Annoying on purpose, unfair by accident is not allowed |
+| 48 | The helicopter never bombs a lane that already has traffic in it | There is always a way through |
+| 49 | Marco rides along and complains | He jumped in at the end of his own level |
+| 50 | The bell is at the New York Stonk Exchange | No real names |

@@ -11,4 +11,5 @@ while (Date.now() - t0 < (+process.env.MAX || 240000)) {
   if (process.env.TO && (s.a >= +process.env.TO || s.m === 'over')) { end = 'reached act ' + s.a; break; }
   if (s.m === 'fail' && s.dlg) { fails++; if (fails > 6) break; await p.locator('.scr.dlg .btn').first().click(); await p.waitForTimeout(300); } if (s.m === 'won') { await p.waitForTimeout(2600); end = await p.evaluate(() => document.querySelector('#ui').innerText); await p.screenshot({ path: `.shots/au-${tag}-end.png`, scale: 'css' }); break; }
 }
+const dl = await p.evaluate(() => __g.engine.level?.log?.join(' ')); if (dl) console.log('hits', dl);
 console.log(tag, acts.join(' | '), '\nfails', fails, 'shots', n, '\n' + (end || 'DID NOT FINISH').replace(/\n+/g, ' / '), '\nerrors', errs.length, errs.slice(0, 3)); await b.close(); process.exit(end && !errs.length ? 0 : 1);
