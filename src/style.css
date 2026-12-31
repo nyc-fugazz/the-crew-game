@@ -77,3 +77,4 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (min-aspect-ratio:1/1){.gate{gap:3vh}.gate .logo b{font-size:min(8vw,16vh)}}
 .mt{position:absolute;top:calc(var(--st) + 166px);left:50%;width:min(300px,66vw);transform:translateX(-50%);text-align:center;font:400 19px/1 var(--disp);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.7);white-space:nowrap}.mt[hidden]{display:none}.mt i{display:block;height:15px;margin-top:5px;background:linear-gradient(90deg,var(--mc) calc(var(--v)*100%),rgba(11,9,32,.6) 0);transform:skewX(-14deg);border:3px solid rgba(11,9,32,.8)}@media (min-aspect-ratio:1/1){.mt{top:calc(var(--st) + 44px)}}
 #ui:has(.pad:not([hidden])) .shout.sm{bottom:calc(var(--sb) + 262px)}@media (min-aspect-ratio:1/1){#ui:has(.pad:not([hidden])) .shout.sm{bottom:3vh;left:24%;right:24%;font-size:min(5vw,13vh)}}
+.pb[data-s=off]:has(span:empty){display:none}

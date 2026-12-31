@@ -37,3 +37,9 @@ Changes to James's original plan, and why.
 | 31 | No dog is ever hit. Dodge them or win them over with a biscuit | Obviously |
 | 32 | The enormous package turns out to be Mick's one plank | Friend cameo, and it sets up his level |
 | 33 | Five new side characters, nobody in particular | Pirates, drivers, jurors, agents and bouncers stand close to the camera, so they needed real faces |
+| 34 | Swimming is a forward escape down a flooded hallway, not free swimming | Steering and one DIVE button work with thumbs |
+| 35 | The argument meter pauses outside the light and never drains | Dodging should not feel like losing |
+| 36 | OBJECTION! only works on water already coming down, and it goes back to whoever threw it | One button, one joke, easy to read |
+| 37 | The fire hose always shows its lane before it fires | Getting soaked should feel deserved |
+| 38 | Opposing counsel is an inflatable shark in a tie | It was going to be a lawyer joke either way |
+| 39 | Wex is on a surfboard at the end | Friend cameo |

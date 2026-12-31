@@ -60,6 +60,15 @@ One long brownstone block in a blizzard, seen from behind. Follow the glowing do
 Acts: dogs and ice; porch pirates who grab the parcel and run; Blamazon drivers throwing boxes at marked spots; then a
 package bigger than Fratt, used as a battering ram on the hub boss. First dog befriended follows him for the rest of the level.
 
+## Order in the Court (Ian)
+Los Angeles, Department of Moisture. His own client opens with a pitcher over Ian's head.
+1. Opening Statement: stand in the moving light to argue, stay off the red circles.
+2. Hostile Witnesses: jury and prosecutor join in. OBJECTION! swats pitchers back at the thrower.
+3. Contempt of Water: sprinklers, rising flood, and the client on the bench with a fire hose. Return three jugs. Slow-motion replay on the third.
+4. Motion to Swim: down the flooded hallway, around cabinets and vending machines, under the tape, away from the shark.
+Ending: out through the front of the courthouse onto a surfboard, where the jury is already waiting. Not guilty. Not dry.
+Cheese: behind the witness stand.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.

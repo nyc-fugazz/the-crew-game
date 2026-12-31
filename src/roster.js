@@ -69,17 +69,36 @@ Object.assign(LINES, {
 });
 Object.assign(LINES.mick, { plank: ['MY PLANK! It\'s HERE!'] });
 
+Object.assign(LINES, {
+  ian: {
+    clips: {},
+    soaked: ['That was my own client.', 'I am going to bill him for that.', 'I should have done tax law.'],
+    argue: ['And ANOTHER thing!', 'If it please the court!', 'My client is only MOSTLY guilty!', 'As you can see, I am damp!', 'Ladies and gentlemen of the jury!', 'Exhibit B: my shoes!'],
+    object: ['OBJECTION! Moist!', 'OBJECTION! Hearsay! And splashy!', 'OBJECTION! Leading the wetness!', 'OBJECTION! That\'s tap!', 'OBJECTION! Badgering! Hydrating!'],
+    hit: ['This suit was DRY CLEAN ONLY!', 'Let the record show: OW!', 'It\'s in my briefs!', 'I\'m going to need a recess!', 'It has ICE in it!'],
+    bump: ['Who FILED that there?!', 'Ow! Precedent!', 'That was the vending machine!'], shark: ['OPPOSING COUNSEL!', 'He BIT my briefcase!'],
+    win1: ['NO FURTHER QUESTIONS!'], swim: ['I would like to approach the EXIT!', 'Motion to SWIM!'],
+    win: ['I rest my case. And my arms.', 'I would like to thank gravity.'], lose: ['Your honor... I... glub.', 'Tell the bar... I passed... out.'],
+  },
+  judge: { clips: {}, order: ['Order! Order in the court!', 'Counsel, you are dripping.'], swim: ['This court is adjourned! Swim!'] },
+  client: { clips: {}, taunt: ['You looked thirsty!', 'I\'m helping!', 'It\'s a strategy!'], hose: ['I found a hose!'], ow: ['Hey! You\'re MY lawyer!', 'I want a different lawyer!'] },
+  pros: { clips: {}, taunt: ['No further water!', 'The state rests! On you!', 'Exhibit SPLASH!'] },
+  juror: { clips: {}, taunt: ['Civic duty!', 'I took the day off for this!', 'They give us free pitchers!'], verdict: ['We find him: NOT GUILTY! AND NOT DRY!'] },
+  shark: { clips: {}, taunt: ['OPPOSING COUNSEL!', 'MOTION TO BITE!'] },
+});
+
 /** Words each level uses on the pause, fail and results screens. */
 export const WORDS = {
   wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
   fratt: { pause: 'The snow has stopped in midair. The dogs have not blinked.', fail: 'Not<br>delivered', win: 'Special<br>delivery', missed: ' Something yellow was watching from the sidewalk.', loading: ['Salting the stoops', 'Briefing the dogs', 'Losing one package on purpose', 'Ironing the shorts'] },
+  ian: { pause: 'Court is in recess. The water is still in the air.', fail: 'Held in<br>contempt', win: 'Case<br>dismissed', missed: ' Something cheesy sat behind the witness stand.', loading: ['Filling the pitchers', 'Swearing in the jury (they swear a lot)', 'Pressing the suit. Pointlessly', 'Teaching the shark about torts'] },
   mick: { pause: 'The river has agreed to wait. The plank has not.', fail: 'Mostly<br>sank', win: 'Mostly<br>floated', missed: ' Something cheesy paddled past you.', loading: ['Emptying the pickle drums', 'Locating the plank', 'Asking the rowing team to leave', 'Squeezing a test lemon'] },
 };
 
 export const LEVELS = [
   { id: 'wex', title: 'Get Der', place: 'Club Sardina, Barcelona', blurb: 'Things are being thrown at Wex. Nobody will say why. Tap when the ring closes.', ready: true, par: [0, 35000, 65000] },
   { id: 'fratt', title: 'Neither Snow Nor Rain', place: 'New York, worst day of the year', blurb: 'Eight doorsteps. One blizzard. Several dogs with opinions.', ready: true, par: [0, 18000, 34000] },
-  { id: 'ian', title: 'Order in the Court', place: 'Los Angeles, Dept. of Moisture', blurb: 'His own client opens with a pitcher of water. It escalates.', ready: false },
+  { id: 'ian', title: 'Order in the Court', place: 'Los Angeles, Dept. of Moisture', blurb: 'His own client opens with a pitcher of water. It escalates.', ready: true, par: [0, 22000, 42000] },
   { id: 'mick', title: 'Sink or Swim', place: 'A river. Technically a class', blurb: 'Six pickle drums, one plank, one hammer. Keep it floating until it is a waterfall\'s problem.', ready: true, par: [0, 28000, 50000] },
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: false },
   { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: false },
