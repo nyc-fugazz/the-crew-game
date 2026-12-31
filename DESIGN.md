@@ -88,6 +88,15 @@ A blue convertible, from Times Square to Wall Street, with Marco in the passenge
 Ending: the opening bell.
 Cheese: on the right shoulder of the FDR, about halfway.
 
+## The Tab (Romo)
+A club called The Overdraft, front to back, with the bill on a giant screen in every room.
+1. Champagne Room: vision cones, hiding spots, find the phone and keys.
+2. The Main Floor: distract bouncers with a bachelorette party or a man pitching his podcast. Coat, credit card, dignity.
+3. The Itemizettes: Romo joins the kickline. Stay in line, kick on the beat. Slow-motion replay of the shoe.
+4. Split the Check: slip the bill onto three other tables while the manager patrols.
+Ending: the showgirls have robbed the place. The bill goes to James.
+Cheese: by the far end of the bar on the main floor.
+
 ## Privacy
 Public repo. No original photos, metadata, real addresses or private details.
 All eight people approved their characters. Source pictures never enter the repo; processed ones are published encrypted.

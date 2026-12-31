@@ -54,3 +54,8 @@ Changes to James's original plan, and why.
 | 48 | The helicopter never bombs a lane that already has traffic in it | There is always a way through |
 | 49 | Marco rides along and complains | He jumped in at the end of his own level |
 | 50 | The bell is at the New York Stonk Exchange | No real names |
+| 51 | Getting caught adds a line to the bill and costs a heart, then puts you back at the last thing you picked up | Instant-fail stealth is miserable on a phone |
+| 52 | The bill is the clock: at $100,000 the card is declined | Romo's timer should be money |
+| 53 | The showgirls are comedians and thieves in full sequin jumpsuits, and they are the ones who run the escape | They are characters, not scenery |
+| 54 | Romo has to collect his phone, keys, coat, credit card and dignity before the doors open | Otherwise you can just run for it |
+| 55 | James gets stuck with the bill | It sets up his finale |

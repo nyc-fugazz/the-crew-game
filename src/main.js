@@ -9,7 +9,7 @@ import { audio } from './core/audio.js';
 import { save, record } from './core/save.js';
 import { LEVELS } from './roster.js';
 import { wear } from './outfits.js';
-const LOADERS = { wex: () => import('./levels/wex.js').then((m) => m.WexLevel), mick: () => import('./levels/mick.js').then((m) => m.MickLevel), fratt: () => import('./levels/fratt.js').then((m) => m.FrattLevel), ian: () => import('./levels/ian.js').then((m) => m.IanLevel), marco: () => import('./levels/marco.js').then((m) => m.MarcoLevel), minoli: () => import('./levels/minoli.js').then((m) => m.MinoliLevel) };
+const LOADERS = { wex: () => import('./levels/wex.js').then((m) => m.WexLevel), mick: () => import('./levels/mick.js').then((m) => m.MickLevel), fratt: () => import('./levels/fratt.js').then((m) => m.FrattLevel), ian: () => import('./levels/ian.js').then((m) => m.IanLevel), marco: () => import('./levels/marco.js').then((m) => m.MarcoLevel), minoli: () => import('./levels/minoli.js').then((m) => m.MinoliLevel), romo: () => import('./levels/romo.js').then((m) => m.RomoLevel) };
 const q = new URLSearchParams(location.search), dev = { demo: +q.get('demo') || 0 };
 let playing = false, id = null, token = 0;
 ui.go = {

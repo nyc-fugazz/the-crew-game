@@ -8,7 +8,7 @@
 | 4 | Mick, Sink or Swim | Playable start to finish |
 | 5 | Marco, Ghost Kitchen | Playable start to finish |
 | 6 | Minoli, Red Scare | Playable start to finish |
-| 7 | Romo, The Tab | Next |
+| 7 | Romo, The Tab | Playable start to finish |
 | 8 | James, Hold the Cheese (everyone plays) | Not started |
 
 ## Working now

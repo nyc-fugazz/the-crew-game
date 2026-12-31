@@ -47,7 +47,7 @@ export const ui = {
   banner(t, s, c = '') { this.tmp(h(`<div class="ban ${c}"><h2>${t}</h2><p>${s}</p></div>`), 3000); },
   toastOff() { document.querySelectorAll('.toast').forEach((e) => e.remove()); },
   /** An order ticket sliding out of the printer. */
-  ticket(t, s, n) { document.querySelectorAll('.tk').forEach((e) => e.remove()); this.tmp(h(`<div class="tk"><i>ORDER #${n}</i><h3>${t}</h3><p>${s}</p></div>`), 5200); },
+  ticket(t, s, n) { document.querySelectorAll('.tk').forEach((e) => e.remove()); this.tmp(h(`<div class="tk"><i>${typeof n === 'number' ? 'ORDER #' + n : n}</i><h3>${t}</h3><p>${s}</p></div>`), 5200); },
   toast(t, s) { this.tmp(h(`<div class="toast"><h3>${t}</h3>${s}</div>`), 3200); },
   replay(label, skip) { this.rp?.remove(); this.rp = null; hud?.classList.toggle('off', !!label); if (!label) return; const e = this.rp = h(`<div class="rpl"><i></i><i></i><b>${label}</b><small>Tap to skip</small></div>`); e.addEventListener('pointerdown', skip); root.append(e); },
   flash() { this.fxc('f'); }, hurt() { this.fxc('h'); navigator.vibrate?.(60); }, fxc(c) { if (!hud) return; const f = this.q('.fx'); f.className = 'fx'; void f.offsetWidth; f.classList.add(c); },

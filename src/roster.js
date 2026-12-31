@@ -119,11 +119,30 @@ Object.assign(LINES, {
   general: { clips: {}, hello: ['CITIZEN! PULL OVER AND SHARE!'], boss: ['THE PEOPLE DEMAND YOUR CONVERTIBLE!'], ow: ['MY DEPOSIT!', 'THAT WAS A RENTAL!'] },
 });
 
+Object.assign(LINES, {
+  romo: {
+    clips: {},
+    open: ['Fifty THOUSAND? I had ONE drink!', 'I\'m good for it. Tomorrow. Emotionally.'], hide: ['I\'m a plant.', 'Nobody here but us coats.', 'I live here now.'],
+    distract: ['Ladies! That man loves WEDDINGS!', 'He\'d LOVE to be on your podcast!'], crown: ['I was BORN for this.', 'Do these feathers make me look broke?'], kick: ['Five six seven EIGHT!', 'I can feel my HAMSTRINGS!', 'Is this cardio?!'], shoe: ['THAT WAS MY GOOD SHOE!'],
+    loot: ['Mine!', 'Come to papa.', 'Still warm.'],
+    plant: ['Their treat.', 'I moved some money around.', 'Venmo me. Never mind.'], caught: ['I was looking for the bathroom!', 'Do you know who I OWE?', 'I can explain! In installments!', 'Put it on the... yeah. You did.'],
+    james: ['It\'s fine. I put it on JAMES.'], win: ['He\'s good for it.', 'Anyway. Who\'s hungry?'], lose: ['Card... declined...', 'Tell my accountant... nothing.'],
+  },
+  star: { clips: {}, roast: ['Romo! You tipped me in ARCADE TOKENS!', 'Romo, honey, your card cried.', 'Run, sweetie. In those shoes? Good luck.'], heist: ['We\'re robbing the place. Kick HIGHER.', 'Eyes front, Romo. The safe is moving.'], bar: ['I pass the bar in June. YOU never pass one.', 'Objection. You still owe me for February.'], loot: ['We robbed them. You\'re welcome.', 'Forty grand and a fondue set!'] },
+  bouncer: { clips: {}, caught: ['THAT\'S A FEE.', 'SIR. THE BILL.', 'I SAW THAT. SO DID ACCOUNTING.'] },
+  manager: { clips: {}, caught: ['ADD IT TO THE TAB!', 'THAT\'LL BE EXTRA!'], dance: ['WHO IS THE TALL ONE?', 'THAT ONE HAS A BEARD!'], who: ['WHO IS PAYING FOR ALL THIS?!'] },
+  party: { clips: {}, go: ['WOOOO! HE\'S SO TALL! PHOTO!', 'SHE\'S GETTING MARRIED! DANCE!'] },
+  pod: { clips: {}, go: ['So the podcast is about my JOURNEY.', 'Quick question. Eleven parts.'] },
+  patron: { clips: {}, what: ['Is this MINE?', 'I had a WATER!', 'Who ordered OXYGEN?'] },
+});
+LINES.james = { clips: {}, ...(LINES.james || {}), bill: ['Fifty THOUSAND DOLLARS?!', 'What is ARTISANAL ICE?!'] };
+
 /** Words each level uses on the pause, fail and results screens. */
 export const WORDS = {
   wex: { pause: 'The beach ball is frozen in midair. It can wait.', fail: 'Did not<br>get der', win: 'Got der', missed: ' You missed something watching you.', loading: ['Inflating the boss', 'Asking the crowd to be cool', 'Rinsing the paella pan', 'Paying the DJ (no we are not)'] },
   fratt: { pause: 'The snow has stopped in midair. The dogs have not blinked.', fail: 'Not<br>delivered', win: 'Special<br>delivery', missed: ' Something yellow was watching from the sidewalk.', loading: ['Salting the stoops', 'Briefing the dogs', 'Losing one package on purpose', 'Ironing the shorts'] },
   ian: { pause: 'Court is in recess. The water is still in the air.', fail: 'Held in<br>contempt', win: 'Case<br>dismissed', missed: ' Something cheesy sat behind the witness stand.', loading: ['Filling the pitchers', 'Swearing in the jury (they swear a lot)', 'Pressing the suit. Pointlessly', 'Teaching the shark about torts'] },
+  romo: { pause: 'Pausing is $40 a minute.', fail: 'Card<br>declined', win: 'Check<br>please', missed: ' Something cheesy sat by the end of the bar.', loading: ['Chilling the artisanal ice', 'Gluing on sequins', 'Adding a service charge', 'Adding a service charge to the service charge'] },
   minoli: { pause: 'Double parked. It\'s fine. It\'s New York.', fail: 'Towed', win: 'Market<br>open', missed: ' Something cheesy was on the shoulder of the FDR.', loading: ['Warming up the engine', 'Printing 40,000 pamphlets', 'Feeding the bodega cat', 'Finding parking (lol)'] },
   marco: { pause: 'The kitchen holds its breath. So do they. They don\'t need it.', fail: 'You\'re the<br>special', win: 'Service<br>survived', missed: ' Something cheesy aged behind the fridge.', loading: ['Sharpening the knife', 'Preheating the fryer', 'Unplugging the printer. It is still printing', 'Seating the undead'] },
   mick: { pause: 'The river has agreed to wait. The plank has not.', fail: 'Mostly<br>sank', win: 'Mostly<br>floated', missed: ' Something cheesy paddled past you.', loading: ['Emptying the pickle drums', 'Locating the plank', 'Asking the rowing team to leave', 'Squeezing a test lemon'] },
@@ -136,6 +155,6 @@ export const LEVELS = [
   { id: 'mick', title: 'Sink or Swim', place: 'A river. Technically a class', blurb: 'Six pickle drums, one plank, one hammer. Keep it floating until it is a waterfall\'s problem.', ready: true, par: [0, 28000, 50000] },
   { id: 'marco', title: 'Ghost Kitchen', place: 'A kitchen with no front door', blurb: 'Delivery only. The customers are coming anyway.', ready: true, par: [0, 22000, 38000] },
   { id: 'minoli', title: 'Red Scare', place: 'Times Square to Wall Street', blurb: 'They want to redistribute his car.', ready: true, par: [0, 21000, 38000] },
-  { id: 'romo', title: 'The Tab', place: 'A club that itemizes', blurb: 'The bill is $50,000. The back door is 200 feet away.', ready: false },
+  { id: 'romo', title: 'The Tab', place: 'A club that itemizes', blurb: 'The bill is $50,000. The back door is 200 feet away.', ready: true, par: [0, 22000, 38000] },
   { id: 'james', title: 'Hold the Cheese', place: 'The Creamery', blurb: 'It was watching the whole time.', ready: false },
 ];
